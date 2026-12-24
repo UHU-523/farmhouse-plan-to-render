@@ -1,0 +1,91 @@
+{
+  "version": "2026-12-12.2",
+  "regions": {
+    "110000000000": {
+      "place": "北京市",
+      "local": [
+        {"id":"L-BJ-RURAL","name":"北京市农村宅基地及房屋建设管理指导意见","code":"京政发〔2020〕15号","issuer":"北京市人民政府","published":"2020-08-11","url":"https://www.beijing.gov.cn/zhengce/zhengcefagui/202008/t20200811_1979059.html","scope":"北京市农村宅基地和房屋建设","status":"官方标注现行有效，项目适用性待核","detail":"按村庄规划、审批手续及所在区现行配套文件核对新建或翻建条件。"}
+      ]
+    },
+    "110109000000": {
+      "place":"北京市门头沟区",
+      "environment":[
+        {"id":"G-BJ-MTG","name":"门头沟区地理与气候概况","category":"terrain","issuer":"北京市人民政府门户网站","url":"https://www.beijing.gov.cn/renwen/bjgk/mtggk/","scope":"北京市门头沟区","status":"区域概况","detail":"区内平原、浅山区与深山区的地形及降水存在差异，按实际村庄核对洪涝、坡地和冬季风环境。"},
+        {"id":"RISK-BJ-MTG","name":"门头沟区地质条件与地质灾害防治要求","category":"geology","issuer":"北京市规划和自然资源委员会","published":"2020-08-07","url":"https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/zxzt/dzzhfzzt/zzzhdcpg/202008/t20200807_1976434.html","scope":"北京市门头沟区","status":"区域地质告知，项目待查","detail":"区域资料覆盖泥石流、崩塌和采空塌陷等风险。按现行隐患清单、宗地测绘和专项勘察核对。"}
+      ]
+    },
+    "110109106000": {
+      "place":"北京市门头沟区斋堂镇",
+      "point":{"lat":40.003416,"lon":115.652226,"kind":"reported_soil_monitoring_station","source_id":"G-BJ-ZT-POINT"},
+      "environment":[
+        {"id":"G-BJ-ZT-POINT","name":"斋堂镇爨底下墒情测站","category":"reference_point","issuer":"北京市水务局","url":"https://swj.beijing.gov.cn/zwgk/zfcg/zbcjgg/202205/P020220518613909346895.pdf#page=37","scope":"斋堂镇爨底下墒情测站","status":"区域参考点","detail":"取北京市水务局公开监测维护文件测站表第 27 项的经纬度，仅用于区域试算。"},
+        {"id":"RISK-BJ-ZT","name":"斋堂镇与清水镇汛期地质风险巡查","category":"geology","issuer":"北京市规划和自然资源委员会门头沟分局","published":"2026-08-14","url":"https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/gzdt/mtg/202608/t20260814_4822788.html","scope":"斋堂镇、清水镇巡查资料","status":"2026 年工作信息，宗地待查","detail":"项目选址需核查临坡、沟道与村级避险资料，按当前隐患点清单和地勘复核。"}
+      ],
+      "local":[
+        {"id":"L-BJ-ZT-PLANNING","name":"斋堂镇国土空间规划修改方案暨公示情况说明","issuer":"北京市门头沟区斋堂镇人民政府","url":"https://www.bjmtg.gov.cn/mtg11J202/gh32/202303/9c7acf3ee7164d07a4426d02549944c4.shtml","scope":"斋堂镇","status":"历史公示，正式批准版待查","detail":"涉及村庄或传统村落保护范围时，另查实施中的村级规划、保护要求和本户许可。"}
+      ]
+    },
+    "340223000000": {
+      "place": "安徽省芜湖市南陵县",
+      "point": {"lat": 30.9, "lon": 118.225, "kind": "bbox_midpoint", "source_id": "G-AH-NL"},
+      "environment": [
+        {"id":"G-AH-NL","name":"南陵县地形与区位","category":"terrain","issuer":"南陵县人民政府","url":"https://www.nlx.gov.cn/zjnl/xzqh/index.html","scope":"南陵县","status":"区域概况","detail":"地势西南高、东北低，包含低山丘陵、台地和圩区洼地。参考点取政府公布经纬度范围的中点。"},
+        {"id":"RISK-AH-NL","name":"南陵县地质灾害应急资料入口","category":"geology","issuer":"南陵县人民政府","url":"https://www.nlx.gov.cn/grassroots/column/6603411?catId=1001661","scope":"南陵县","status":"应急资料，宗地待查","detail":"栏目列有突发地质灾害应急预案。具体隐患点、坡脚和岩土条件需另核。"}
+      ],
+      "local": [
+        {"id":"L-AH-NL","name":"南陵县农村宅基地申请办理流程","issuer":"南陵县自然资源和规划局","published":"2025-02-20","url":"https://www.nlx.gov.cn/content/article/12200380","scope":"南陵县","status":"办事说明","detail":"按村组审议、公示、乡镇审查与现场核验顺序核对申请材料。"}
+      ]
+    },
+    "350582000000": {
+      "place":"福建省泉州市晋江市",
+      "point":{"lat":24.709028,"lon":118.550833,"kind":"bbox_midpoint","source_id":"G-FJ-JJ"},
+      "environment":[
+        {"id":"G-FJ-JJ","name":"晋江市地理环境资料","category":"terrain","issuer":"晋江市人民政府","published":"2023-04-03","url":"https://www.jinjiang.gov.cn/yxjj/gkjj/dlhj/","scope":"晋江市","status":"区域概况","detail":"福建东南沿海，三面临海。参考点取政府公布经纬度范围的中点，请按实际宗地核对海陆暴露。"}
+      ],
+      "local":[
+        {"id":"L-FJ-JJ-01","name":"晋江市农房建筑图集修编通知","issuer":"晋江市住房和城乡建设局","published":"2023-12-28","url":"https://www.jinjiang.gov.cn/xxgk/zfxxgkzl/bmzfxxgk/zfhcxjsj/zfxxgkml/202312/t20231229_2987434.htm","scope":"晋江市","status":"正式发布，项目适用性待核","detail":"发布修编图集并说明带图审批。图集参数与属地文件、宗地批准附件须逐项核对。"},
+        {"id":"L-FJ-JJ-02","name":"晋江市 2026 年度行政规范性文件例行清理","code":"晋政规〔2026〕5号","issuer":"晋江市人民政府","published":"2026-12-07","url":"https://www.jinjiang.gov.cn/xxgk/zfxxgkzl/ml/02/202612/t20261207_3350037.htm","scope":"晋江市","status":"法规版本查验","detail":"流转及报批前，对照历年清理附件核对宅基地文件的有效期、修订及替代情况。"}
+      ]
+    },
+    "350582109000": {
+      "place":"福建省泉州市晋江市英林镇",
+      "local":[
+        {"id":"L-FJ-JJ-YL","name":"英林镇优化宅基地、翻建及加层审批管理通知","code":"晋英政〔2025〕22号","issuer":"晋江市英林镇人民政府","published":"2025-05-07","url":"https://www.jinjiang.gov.cn/xxgk/zfxxgkzl/zjdgk/14/zfxxgkml/202505/t20250507_3166817.htm","scope":"晋江市英林镇","status":"镇级办件资料，现行流程待核","detail":"区分宅基地新建、危旧住房翻建和加层申请，核对对应的收件与联审窗口。"}
+      ]
+    },
+    "440800000000": {
+      "place":"广东省湛江市",
+      "point":{"lat":21.14995,"lon":110.299739,"kind":"reported_weather_station","source_id":"G-GD-ZJ-STATION"},
+      "environment":[
+        {"id":"G-GD-ZJ","name":"湛江市地理与气候概况","category":"terrain","issuer":"湛江市人民政府","url":"https://www.zhanjiang.gov.cn/mlzj/zjgk/content/post_1922682.html","scope":"湛江市","status":"区域概况","detail":"雷州半岛及周边受海洋和季风影响，常有台风与强降雨。门窗防护、风荷载和排水参数应按宗地专项核验。"},
+        {"id":"G-GD-ZJ-STATION","name":"公开环评附录中的湛江气象站位置","category":"meteorological_site","issuer":"湛江市政府网站公开项目材料","url":"https://www.zhanjiang.gov.cn/attachment/0/286/286148/2218696.pdf#page=104","scope":"湛江市城市气象样点","status":"区域参考站点","detail":"采用公示环评列出的气象站经纬度，代表该参考点。"},
+        {"id":"RISK-GD-ZJ","name":"湛江市地质灾害防治规划征求意见","category":"geology","issuer":"湛江市自然资源局","url":"https://www.zhanjiang.gov.cn/zjsfw/bmdh/zrzyj/zwggk/gtzy/dzkc/content/mpost_2155549.html","scope":"湛江市","status":"征求意见稿","detail":"可定位地面沉降和地质灾害的资料入口，正式防治文件及项目勘察待核。"}
+      ],
+      "local":[
+        {"id":"L-GD-ZJ-01","name":"湛江市农村宅基地和住宅建设管理暂行办法","code":"湛府规〔2025〕6号","issuer":"湛江市人民政府","url":"https://www.zhanjiang.gov.cn/zwgk/zfgb/2025/6/content/post_2104065.html","scope":"湛江市","status":"2025 官方版本，项目适用性待核","detail":"按市级文件及县乡实施、属地规划和本宗用地批准附件核对选址与申请材料。"},
+        {"id":"L-GD-ZJ-02","name":"湛江市农村宅基地与住宅建设审批指引","issuer":"湛江市人民政府公报","published":"2026-02","url":"https://www.zhanjiang.gov.cn/attachment/0/273/273387/2154062.pdf#page=13","scope":"湛江市","status":"2026 流程资料","detail":"指引更新了部分申请和验收表。办理前核对村、镇和主管部门采用的表单和程序。"}
+      ]
+    },
+    "460200000000": {
+      "place":"海南省三亚市",
+      "environment":[
+        {"id":"A-HI-SY-202610","name":"三亚市四区新设街道的区划编制线索","category":"administrative_update","issuer":"澎湃新闻报道各区公告","published":"2026-10-27","url":"https://finance.sina.cn/2026-10-27/detail-iniwrqsx4728001.d.html","scope":"三亚市海棠、吉阳、天涯、崖州四区","status":"13 条街道名称待民政正式编码","detail":"报道记载四区于 2026 年 10 月 26 日发布设街道公告。2025 年底主快照未覆盖本轮调整，街道可手工录入。待取得民政发布的代码及上级归属后再更新级联。"}
+      ]
+    },
+    "510000000000": {
+      "place":"四川省",
+      "local":[
+        {"id":"L-SC-RURAL","name":"四川省农村住房建设管理办法（2024 年修订）","code":"四川省人民政府令第362号修订","issuer":"四川省人民政府","published":"2024-01-24","effective":"2024-03-01","url":"https://www.sc.gov.cn/10462/zfwjts/2024/1/29/bef927864ce9413497e44cf34d94d434/files/eff82a1da44a4a1f90f923313f0868f3.pdf#page=1","scope":"四川省农村住房新建、改建、扩建","status":"正式修订版，项目适用性待核","detail":"查核宅基地批准、乡村规划许可、地灾避让及抗震设防要求，层高、退让与建筑形式继续核对县乡规定和批准文件。"}
+      ]
+    },
+    "513301102000":{
+      "place":"四川省甘孜藏族自治州康定市新都桥镇",
+      "point":{"lat":30.02925833,"lon":101.46553889,"kind":"reported_water_monitoring_station","source_id":"G-SC-XDQ-POINT"},
+      "environment":[
+        {"id":"G-SC-XDQ","name":"康定市新都桥镇高原村落环境研究","category":"terrain","issuer":"Buildings 开放研究","published":"2022","url":"https://doi.org/10.3390/buildings12010049","scope":"新都桥镇论文测点","status":"实地研究，宗地待查","detail":"比选高原谷地冬季日照、风口暴露、院落牲畜与家务分区。现场观测只覆盖论文村点与冬季连续晴天。"},
+        {"id":"G-SC-XDQ-POINT","name":"新都桥达欧沟水源地监测参考点","category":"reference_point","issuer":"甘孜州生态环境局","published":"2022-06","url":"https://files.gzz.gov.cn/upload/file/zhengwen/f97d93545fb34a3bb6138fa6901b7116.pdf#page=33","scope":"新都桥镇达欧沟监测点","status":"区域参考点","detail":"坐标取《甘孜藏族自治州生态环境质量报告书（2021 年度）》断面表，用于区域气候、太阳位置试算。水源保护范围和宗地资格另行查验。"},
+        {"id":"RISK-SC-XDQ","name":"新都桥镇 2026 年防灾减灾工作","category":"geology","issuer":"康定市人民政府","published":"2026-04-30","url":"https://www.kangding.gov.cn/xzdt/article/710780","scope":"新都桥镇","status":"2026 年工作信息，宗地待查","detail":"跟进镇村防汛和地质隐患点排查。设计前需叠合在册风险范围，并核验洪水、滑坡、泥石流和场地条件。"}
+      ]
+    }
+  }
+}

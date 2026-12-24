@@ -1,0 +1,22 @@
+{
+  "region": ["浙江省", "杭州市", "萧山区", "新街街道"],
+  "document": "新街发〔2025〕7号《新街街道农村宅基地和农村住房建设审批管理实施细则》",
+  "effective": "2025-05-01",
+  "verified": "2026-12-19",
+  "source": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2243/site/attach/0/05dbb36269b5439aa754d32a6aba8ae1.pdf",
+  "scope": "第一节。适用新街街道绕城范围以外的农村宅基地。周边间距、退让及例外以适用规划、审批材料与论证为依据。",
+  "types": {
+    "detached": {"label":"独立式", "footprint":130, "floors":3, "eave":10.5, "ridge":13.5, "principle":true, "clause":"六（一）第（1）项"},
+    "pair": {"label":"两户联立", "footprint":130, "floors":3, "eave":10.5, "ridge":13.5, "principle":true, "clause":"六（一）第（1）项"},
+    "row": {"label":"多户联排", "footprint":130, "floors":3, "eave":12.1, "ridge":15.1, "principle":false, "clause":"六（一）第（2）项"}
+  },
+  "courtyard_wall": {
+    "form": "fence",
+    "max_height_m": 0.9,
+    "clause": "2025年实施细则附件7《新街街道农民建房告知单》",
+    "note": "确需建设围墙的，需建设通透式围墙，高度控制在0.9米以下；不得占用农用地建设庭院围墙。",
+    "source": "https://zjjcmspublicnew.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/cms_files/jcms1/web2243/site/attach/0/ac04425de5cd4f23b57a7d7d1c43d5d2.docx?fileName=ac04425de5cd4f23b57a7d7d1c43d5d2.docx",
+    "verified": "2026-12-19"
+  },
+  "note": "130 m² 为每户建筑占地，外挑投影计入，宅基地面积需另核。多户联排后檐高含架空层高度。客观原因偏离一般标准需方案论证。上下叠式排屋暂不纳入单户模板。"
+}

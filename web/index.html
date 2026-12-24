@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="农房平面图转效果图：把方案图集 PDF 转成 Blender Cycles 照片级建筑效果图，支持多风貌、多角度与 GLB 导出。" />
+  <meta name="color-scheme" content="light" />
+  <title>农房平面图转效果图 · 独立工具</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/style.css?v=1" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="农房平面图转效果图首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none">
+            <path d="M9 22.5 22 11l13 11.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12.5 21v12.5a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V21" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="22" cy="27" r="3" stroke="currentColor" stroke-width="2"/>
+            <path d="M22 22.5v-1.8M22 34.5v-1.8M17.5 27h-1.8M30.3 27h-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>农房平面图转效果图</strong>
+          <small>Plan PDF → Blender Cycles</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <span class="status-pill is-checking" id="blenderPill" title="本机 Blender 状态">
+          <i aria-hidden="true"></i><span id="blenderPillText">检测 Blender…</span>
+        </span>
+        <button class="ghost-btn" id="helpBtn" type="button">使用说明</button>
+        <a class="ghost-btn" href="https://github.com/UHU-523/farmhouse-plan-to-render" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace" id="main">
+    <aside class="controls" aria-label="渲染设置">
+      <section class="panel" aria-labelledby="uploadHeading">
+        <header class="section-head">
+          <span class="step">01</span>
+          <h2 id="uploadHeading">上传平面图</h2>
+        </header>
+        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="点击选择或拖入平面图 PDF">
+          <span class="dropzone-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 16V6m0 0L8 10m4-4 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M5 15.5v1.8A1.7 1.7 0 0 0 6.7 19h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <strong>拖入平面图 PDF</strong>
+          <span>或点击选择文件</span>
+          <small>支持农房设计工作台导出的方案图集</small>
+        </div>
+        <input id="fileInput" type="file" accept=".pdf,application/pdf" hidden />
+        <div class="upload-foot">
+          <span class="file-label" id="fileLabel">尚未选择图纸</span>
+          <button class="text-btn" id="sampleBtn" type="button">载入示例</button>
+        </div>
+        <div class="summary" id="summary" aria-live="polite" hidden></div>
+      </section>
+
+      <section class="panel" aria-labelledby="styleHeading">
+        <header class="section-head">
+          <span class="step">02</span>
+          <h2 id="styleHeading">风貌与机位</h2>
+        </header>
+        <div class="field-label">建筑风貌 <span class="field-note" id="originalStyleNote"></span></div>
+        <div class="style-grid" id="styleGrid" role="group" aria-label="建筑风貌"></div>
+        <div class="field-label field-gap">渲染视角</div>
+        <div class="view-grid" id="viewGrid" role="group" aria-label="渲染视角"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="outputHeading">
+        <header class="section-head">
+          <span class="step">03</span>
+          <h2 id="outputHeading">输出设置</h2>
+        </header>
+        <div class="field-label">渲染档位</div>
+        <div class="segmented" id="qualitySeg" role="group" aria-label="渲染档位"></div>
+        <p class="hint" id="qualityHint"></p>
+
+        <label class="switch-row">
+          <span>
+            <strong>保留图纸家具</strong>
+            <small>高度示意家具进入场景；取消勾选可移除</small>
+          </span>
+          <input id="keepFurniture" type="checkbox" checked />
+        </label>
+        <label class="switch-row">
+          <span>
+            <strong>同时导出 GLB 模型</strong>
+            <small>可继续在 Blender、SketchUp 或三维查看器中编辑</small>
+          </span>
+          <input id="exportGlb" type="checkbox" checked />
+        </label>
+
+        <button class="primary-btn" id="renderBtn" type="button" disabled>生成效果图</button>
+        <p class="hint center" id="renderHint">上传图纸后即可开始</p>
+      </section>
+    </aside>
+
+    <section class="stage-wrap" aria-label="预览与结果">
+      <div class="stage-toolbar">
+        <div class="tabs" role="tablist" aria-label="预览切换">
+          <button class="tab is-active" id="tabResult" type="button" role="tab" aria-selected="true" aria-controls="stageResult">效果图</button>
+          <button class="tab" id="tabPlan" type="button" role="tab" aria-selected="false" aria-controls="stagePlan">平面图预览</button>
+        </div>
+        <div class="stage-meta" id="stageMeta">等待上传</div>
+        <button class="toolbar-cta" id="renderBtnTop" type="button" disabled>生成效果图</button>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="stage-panel" id="stageResult" role="tabpanel" aria-labelledby="tabResult">
+          <div class="empty-state" id="emptyState">
+            <span class="blueprint-icon" aria-hidden="true">
+              <svg viewBox="0 0 120 92" fill="none">
+                <path d="M14 78h92M20 78V42l18-14 18 14 18-14 18 14v36" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M38 42v36M56 42v36M74 42v36M92 42v36M20 54h72M20 66h72" stroke="currentColor" stroke-width="1" opacity=".55"/>
+                <path d="M50 78V62h12v16" stroke="currentColor" stroke-width="1.4"/>
+                <circle cx="96" cy="22" r="7" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M103 29l9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3>从一张平面图，到一张可交付的效果图</h3>
+            <p>上传方案图集 PDF，选择风貌与视角，由本机 Blender Cycles 生成照片级建筑渲染。</p>
+            <button class="secondary-btn" id="loadSampleHero" type="button">使用示例图纸</button>
+          </div>
+
+          <div class="progress-state" id="progressState" hidden>
+            <div class="spinner" aria-hidden="true"></div>
+            <h3 id="progressTitle">正在解析图纸并构建场景…</h3>
+            <p id="progressDetail">读取墙面、门窗、院落与屋顶几何</p>
+            <ol class="progress-steps" id="progressSteps">
+              <li data-step="parse">解析图纸</li>
+              <li data-step="scene">构建场景</li>
+              <li data-step="render">Cycles 渲染</li>
+              <li data-step="done">输出图像</li>
+            </ol>
+            <p class="progress-elapsed" id="progressElapsed"></p>
+          </div>
+
+          <div class="result-state" id="resultState" hidden>
+            <img id="resultImg" alt="生成的建筑效果图" />
+            <div class="result-overlay">
+              <div class="result-badges" id="resultBadges"></div>
+              <div class="result-actions">
+                <a class="primary-small" id="downloadPng" download>下载 PNG</a>
+                <a class="secondary-small" id="downloadGlb" download hidden>下载 GLB</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="error-state" id="errorState" hidden>
+            <span class="error-icon" aria-hidden="true">!</span>
+            <h3>生成未完成</h3>
+            <p id="errorText"></p>
+            <button class="secondary-btn" id="retryBtn" type="button">重新尝试</button>
+          </div>
+        </div>
+
+        <div class="stage-panel plan-panel" id="stagePlan" role="tabpanel" aria-labelledby="tabPlan" hidden>
+          <div class="plan-empty" id="planEmpty">
+            <p>尚未选择图纸</p>
+            <span>上传 PDF 后可在这里核对图纸</span>
+          </div>
+          <iframe id="planPreview" title="平面图 PDF 预览" hidden></iframe>
+        </div>
+      </div>
+
+      <section class="history" id="historySection" aria-labelledby="historyHeading" hidden>
+        <header>
+          <h3 id="historyHeading">本次生成记录</h3>
+          <span id="historyCount"></span>
+        </header>
+        <div class="history-strip" id="historyStrip"></div>
+      </section>
+
+      <footer class="stage-foot">
+        <span>全部在本机处理，图纸不会上传到云端。</span>
+        <span id="engineNote">Blender Cycles · 本地渲染</span>
+      </footer>
+    </section>
+  </main>
+
+  <dialog id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dialog-head">
+      <h2 id="helpTitle">农房平面图转效果图 · 使用说明</h2>
+      <button class="dialog-close" id="helpClose" type="button" aria-label="关闭使用说明">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <ol>
+        <li><strong>上传平面图</strong>：点击「载入示例」体验，或选择由农房设计工作台导出的方案图集 PDF。</li>
+        <li><strong>分析图纸</strong>：工具会读取层数、院落、房间与原始风貌；右下或右侧的「平面图预览」可核对原图。</li>
+        <li><strong>选择效果</strong>：挑一个建筑风貌、机位和档位。切换风貌会优先按图纸内嵌模型重算屋面与庭院。</li>
+        <li><strong>生成并下载</strong>：点击「生成效果图」，等待本机 Blender 完成；结果可下载 PNG，并附带 GLB 模型。</li>
+      </ol>
+      <p>图纸只在当次请求中解析，不会被保存到服务器。渲染需要本机安装 Blender 4.4+ 或 5.x，并在 <code>config.json</code> 中指定 <code>blender_exe</code>（或设置环境变量 <code>PLANRENDER_BLENDER_EXE</code>）。</p>
+      <p class="dialog-foot">完整配置、API 与故障排查见项目 README 与 <code>docs/</code> 目录。</p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="assets/app.js?v=1"></script>
+</body>
+</html>

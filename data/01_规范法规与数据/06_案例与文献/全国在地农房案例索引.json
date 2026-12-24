@@ -1,0 +1,158 @@
+[
+  {
+    "id":"CN-JL-01","name":"吉林严寒农房户型与 G331 沿线风貌指引","province":"吉林省","coverage":"东北","place":"吉林省及 G331 吉林段","type":"主管部门发布","usage":"reference","license":"开放参考，训练授权待核",
+    "url":"https://www.jl.gov.cn/szfzt/xwfb/xwfbh/2026/jlsdzyjglbf_201003/index.html","evidence":"发布会关于户型与 G331 的问答","detail":"优先比较紧凑体块、南向起居采光、农具与粮食分储。火炕或柴灶按住户意愿及设备条件处理，地区风貌细节以项目地指引为准。"
+  },
+  {
+    "id":"CN-BJ-01","name":"北京市新农村住宅设计图集","province":"北京市","coverage":"华北","place":"北京","type":"历史图集","usage":"reference","license":"训练授权待核",
+    "url":"https://ghzrzyw.beijing.gov.cn/biaozhunguanli/bzgj/zdxtj/201912/P020191213642426560190.pdf","evidence":"新农村住宅设计图集","detail":"参考连续住宅、附属建筑及院门组织。旧版图集的技术参数和现行许可条件须复核。"
+  },
+  {
+    "id":"CN-HE-01","name":"河北邯郸沙屯村三户院落实测","province":"河北省","city":"邯郸市","coverage":"华北","place":"邯郸南部沙屯村","type":"论文实测案例","usage":"evidence","license":"CC BY 4.0，复用作者原创测量与分析",
+    "url":"https://www.mdpi.com/2075-5309/15/21/3964","evidence":"第 3.1–3.2 节，图 4–6","detail":"比较不同围合程度、树荫和半室外空间对夏季步行与停留的影响。图示体现晾晒、栽种和休闲，具体做法按庭院净尺寸和气流复核。"
+  },
+  {
+    "id":"CN-SD-01","name":"山东试点镇农村屋顶与院落矢量","province":"山东省","coverage":"华东","place":"山东省一处试点镇，81 村","type":"开放矢量研究样本","usage":"evidence","license":"CC BY 4.0，矢量许可独立核验",
+    "url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC12749409/","evidence":"研究区说明与 Data Record 1","detail":"用于院落尺度、轮廓与生产性院落参考。作者提取了屋面及院落矢量，可与栽种、雨水利用需求对照。"
+  },
+  {
+    "id":"CN-SX-01","name":"陕西省农村特色民居设计图集","province":"陕西省","coverage":"西北","place":"关中、陕北、陕南","type":"主管部门发布","usage":"reference","license":"开放参考，训练授权待核",
+    "url":"https://www.lueyang.gov.cn/lyxzf/lyzwgk/gsgg/202507/0f96c0c29373443bafc57193352fb6f6.shtml","evidence":"发布页图集说明","detail":"按实际地点分别查关中、陕北或陕南册。发布说明记录 91 套原方案及跨区复用，不能按 96 个地区条目计作独立项目。"
+  },
+  {
+    "id":"CN-SX-02","name":"黄土高原沟壑区传统民居院落研究","province":"陕西省","city":"咸阳市","coverage":"西北","place":"淳化、永寿等沟壑区调研点","type":"研究与模拟","usage":"evidence","license":"CC BY 4.0，复用作者原创表格与分析",
+    "url":"https://www.mdpi.com/2071-1050/13/23/13074","evidence":"第 1.2 节和表 2、表 3","detail":"把农具、车辆、晾晒等生产动线与休息、洗晒等生活动线一并比较。坡地须另查场地地形、排水与地质。"
+  },
+  {
+    "id":"CN-XJ-01","name":"新疆维吾尔自治区农房设计图集导引","province":"新疆维吾尔自治区","coverage":"西北","place":"新疆","type":"主管部门发布","usage":"reference","license":"开放参考，训练授权待核",
+    "url":"https://zjt.xinjiang.gov.cn/xjzjt/c113459/202201/ad8fbfe047e6461da542c00ad1e2daa8.shtml","evidence":"图集导引发布介绍","detail":"按归属地区与住户需求比较檐廊、棚架、室外炊事、晾房和院落遮阳。涉及地下空间时必须结合当地批准条件。"
+  },
+  {
+    "id":"CN-XZ-01","name":"西藏农牧民住房设计通用图集修订通知","province":"西藏自治区","coverage":"西南","place":"西藏自治区","type":"主管部门发布","usage":"reference","license":"开放参考，训练授权待核",
+    "url":"https://zjt.xizang.gov.cn/xwzx/tzgg/201909/t20190930_98202.html","evidence":"印发通知第一项","detail":"按当地材料、家庭生产和居住习惯选型。建筑形式和构造选用前核对具体市县图集与现行抗震设计资料。"
+  },
+  {
+    "id":"CN-XZ-02","name":"西藏昌都边坝县村庄规划农房风貌案例","province":"西藏自治区","city":"昌都市","district":"边坝县","coverage":"西南","place":"昌都市边坝县","type":"村庄规划图示","usage":"reference","license":"公开规划资料，训练授权待核",
+    "url":"https://bianba.changdu.gov.cn/bbxrmzf/c102034/202410/21cf6d88a4c94da598d0930d6f1c6861/files/c8c6d609e6354e31b06bbbfb3ddf8d51.pdf#page=16","evidence":"附件第 16 页，建筑设计与风貌引导","detail":"图示把住房、附属房和院坝组合，院门与门廊可体现当地做法。其使用条件取决于本村规划和住户意愿。"
+  },
+  {
+    "id":"CN-YN-01","name":"云南保山施甸县现代宜居农房通用图集","province":"云南省","city":"保山市","district":"施甸县","coverage":"西南","place":"保山市施甸县","type":"主管部门发布","usage":"reference","license":"供村民选用，训练授权待核",
+    "url":"https://shidian.gov.cn/info/4247/3414523.htm","evidence":"发布页及通用图集附件","detail":"以项目地核对图集选型与审批。优先收集各册的建筑平面、地块布置和适用条件。"
+  },
+  {
+    "id":"CN-YN-02","name":"云南大理白族新旧院居六例","province":"云南省","city":"大理白族自治州","coverage":"西南","place":"大理白族地区样点","type":"论文实测、空间句法","usage":"evidence","license":"CC BY 4.0，复用作者原创测量与分析",
+    "url":"https://www.mdpi.com/2071-1050/14/7/3856","evidence":"表 2、3、5，C1–C6","detail":"院落在现代样本中仍承担出入连接，但家务活动与院落社会功能发生变化。可核对老人起居、廊下活动和院落联系，按现住户习惯确定。"
+  },
+  {
+    "id":"CN-GZ-01","name":"贵阳市农村住宅通用图集","province":"贵州省","city":"贵阳市","coverage":"西南","place":"贵阳市","type":"主管部门发布","usage":"reference","license":"供当地选用，训练授权待核",
+    "url":"https://www.kaiyang.gov.cn/wsfw/bmlqfw/zffw/xgzc1/202210/P020221010505328466689.pdf","evidence":"图集发布通知","detail":"结合具体村庄风貌要求选型，平地与坡地分别校核落位与进出高差。"
+  },
+  {
+    "id":"CN-HB-01","name":"湖北五片区乡村建筑风貌规划图集","province":"湖北省","coverage":"华中","place":"江汉平原及省内其他四片区","type":"主管部门发布","usage":"reference","license":"开放参考，训练授权待核",
+    "url":"https://zjt.hubei.gov.cn/zfxxgk/fdzdgknr/qtzdgknr/zdly/nczfjs/202104/t20210408_3457297.shtml","evidence":"发布页五片区目录","detail":"按所在片区比较乡村风貌；平原资料与山区方案分开索引，结合当前村庄规划及地形条件。"
+  },
+  {
+    "id":"CN-ZJ-01","name":"浙江温州鹿城农房设计方案图集","province":"浙江省","city":"温州市","district":"鹿城区","coverage":"华东","place":"温州市鹿城区","type":"主管部门发布","usage":"reference","license":"开放参考，训练授权待核",
+    "url":"https://www.lucheng.gov.cn/art/2023/2/3/art_1229891363_4349294.html","evidence":"鹿城区原始方案索引，分开间数","detail":"按开间、用地和家庭需求比较院落与室内分区。已有 PDF 局部可量测，先核对方案适用条件。"
+  },
+  {
+    "id":"CN-JS-01","name":"淮安江淮民居农房设计图集","province":"江苏省","city":"淮安市","coverage":"华东","place":"淮安市","type":"主管部门发布","usage":"reference","license":"供村民免费选用，训练授权待核",
+    "url":"https://hazjj.huaian.gov.cn/gggs/tzgg/art/o/17698752/17720754417069O76yLzz.html","evidence":"发布页及附件","detail":"江淮民居来源，按项目区县和村庄风貌复查样式和户型条件。"
+  },
+  {
+    "id":"CN-AH-01","name":"安徽和美乡村农房设计图集","province":"安徽省","coverage":"华东","place":"安徽省","type":"主管部门发布","usage":"reference","license":"开放参考，训练授权待核",
+    "url":"https://www.zongyang.gov.cn/openness/file_tl/5/202401/202401319d34bdc16a0d431480cabea71b7296c4.pdf","evidence":"图集前言与平面、风貌图例","detail":"看当地分区与农民生活需求选择方案，皖南院居、皖中和皖北资料按来源地域分开归类。"
+  },
+  {
+    "id":"CN-JX-01","name":"江西新时代美丽乡村优秀农房方案","province":"江西省","coverage":"华东","place":"江西省","type":"主管部门发布","usage":"reference","license":"开放参考，训练授权待核",
+    "url":"https://www.ganxian.gov.cn/gxqxxgk/c111291/202512/90b228bd45a84d9da3f5ba23ac08a52b.shtml","evidence":"赣县区公开图集入口","detail":"作为现代农房方案的索引入口，逐个核验建筑形态、出入口和当地风貌要求。"
+  },
+  {
+    "id":"CN-JX-02","name":"赣州魏氏客家围屋开放研究记录","province":"江西省","city":"赣州市","coverage":"华东","place":"赣州魏氏围屋","type":"开放案例数据集","usage":"evidence","license":"CC BY 4.0，原始图档仍待回读",
+    "url":"https://data.mendeley.com/datasets/cvbc8jy2fj/1","evidence":"Mendeley Data v1 发布说明","detail":"观察院落、檐廊及遮阴通道的组合。围屋的群体尺度与现代一户建有差异，按单户地块重新试排。"
+  },
+  {
+    "id":"CN-FJ-01","name":"福建沿海岛屿、平原与山地民居气候调查","province":"福建省","coverage":"华东","place":"闽东南岛屿与平原、闽中西部山地调查样点","type":"论文调查","usage":"reference","license":"CC BY-NC 4.0，仅列参考，未纳入产品训练",
+    "url":"https://academic.oup.com/ijlct/article/doi/10.1093/ijlct/ctad079/7577640","evidence":"第 2.1、3.3.3 节及表 4、5","detail":"岛屿样点、沿海低地样点、山地样点分组参考。庭院围合、风道、遮阳和抬高地坪等策略须结合当地现场条件。"
+  },
+  {
+    "id":"CN-FJ-02","name":"福建泉州晋江市农房图集修编","province":"福建省","city":"泉州市","district":"晋江市","coverage":"华东","place":"泉州市晋江市","type":"主管部门发布","usage":"reference","license":"开放选用，训练授权待核",
+    "url":"https://www.jinjiang.gov.cn/xxgk/zfxxgkzl/bmzfxxgk/zfhcxjsj/zfxxgkml/202312/t20231229_2987434.htm","evidence":"农房建筑图集修编印发通知","detail":"核对现行当地适用版本。立面与带图审批选项查原文和正式批准资料。"
+  },
+  {
+    "id":"CN-GD-01","name":"广东省农房工程设计图集","province":"广东省","coverage":"华南","place":"广东省","type":"主管部门发布","usage":"reference","license":"地方参考，训练授权待核",
+    "url":"https://zjj.dg.gov.cn/gkmlpt/content/4/4278/post_4278451.html","evidence":"东莞住建局转发省级图集","detail":"筛选岭南农房案例，按具体地块与镇街已批准条件核查院落和外廊做法。"
+  },
+  {
+    "id":"CN-GD-02","name":"广东中山 16 户型方案图集","province":"广东省","city":"中山市","coverage":"华南","place":"中山市","type":"主管部门发布","usage":"reference","license":"推广选用，训练授权待核",
+    "url":"https://jsj.zs.gov.cn/ztzj/gab/gsgg/content/post_2553275.html","evidence":"发布页第 1–16 册及索引","detail":"图集按 60、80、100、120 平方米档列册，每档多个户型，可核对地块尺度和空间分区。"
+  },
+  {
+    "id":"CN-GD-03","name":"广东汕尾农房样式和建设指引","province":"广东省","city":"汕尾市","coverage":"华南","place":"汕尾市","type":"主管部门发布","usage":"reference","license":"分类推广参考，训练授权待核",
+    "url":"https://www.shanwei.gov.cn/swzfjs/yaowen/tzgg/content/post_1222780.html","evidence":"印发通知和图集附件","detail":"同期现代滨海农房的候选入口，按实际海岸暴露与属地规则核验排水、抗风及风貌。"
+  },
+  {
+    "id":"CN-SX-03","name":"陕西榆林两例窑居院落量测","province":"陕西省","city":"榆林市","coverage":"西北","place":"榆林北部黄土高原研究样点","type":"论文量测案例","usage":"evidence","license":"CC BY 4.0，复用作者原创数值",
+    "url":"https://www.mdpi.com/2075-5309/16/17/3488","evidence":"第 4.2 节表 2","detail":"两例的开敞程度和围合空间比例有明显差异。可对比院子与房间的使用取舍；窑居样本的构造须独立核查。"
+  },
+  {
+    "id":"CN-GZ-02","name":"贵州遵义七例传统院居比较","province":"贵州省","city":"遵义市","coverage":"西南","place":"遵义对照样本","type":"论文调查案例","usage":"evidence","license":"CC BY 4.0，复用作者原创数值",
+    "url":"https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2022.901776/full","evidence":"传统院落空间调查与 13 个比较样本","detail":"跨地区对比各功能空间的相对比例。传统大家族合院的空间关系可供讨论，住户人数及现代功能需要重新输入。"
+  },
+  {
+    "id":"CN-ZJ-02","name":"浙江台州椒江传统院居与无院住宅调查","province":"浙江省","city":"台州市","district":"椒江区","coverage":"华东","place":"台州市椒江区海门、葭沚","type":"论文调查案例","usage":"evidence","license":"CC BY 4.0，复用作者原创数值",
+    "url":"https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2022.901776/full","evidence":"实地调查及传统院居层级章节","detail":"同时有带院和无院的传统样本。保留院落与室内功能的可选关系，并按现代家庭的私密性和采光要求校核。"
+  },
+  {
+    "id":"CN-HN-01","name":"湘南传统周家大院院落与连通案例","province":"湖南省","coverage":"华中","place":"湘南传统周家大院样点","type":"论文历史建筑案例","usage":"evidence","license":"CC BY 4.0，复用作者原创数值",
+    "url":"https://www.mdpi.com/2571-6255/8/11/416","evidence":"对象和图 2","detail":"小天井可作为照明通风和公共动线研究样本，历史合院的使用规模和防火条件与新建一户建分开核对。"
+  },
+  {
+    "id":"CN-HA-01","name":"河南舞钢九套农村住房设计图册","province":"河南省","city":"平顶山市","district":"舞钢市","coverage":"华中","place":"河南舞钢","type":"主管部门发布","usage":"reference","license":"开放选用，训练授权待核",
+    "url":"https://www.zgwg.gov.cn/contents/15063/333743.html","evidence":"图册编制说明，九套方案","detail":"按不同宅基地尺度和层数比较平面、立面、剖面及屋顶形式。用途和户型选择以实际地块与住户需求为准。"
+  },
+  {
+    "id":"CN-SHANXI-01","name":"山西晋城阳城县农房设计导则和建房指导手册（公示）","province":"山西省","city":"晋城市","district":"阳城县","coverage":"华北","place":"山西晋城阳城县","type":"征求意见稿","usage":"reference","license":"公开公示，训练授权待核",
+    "url":"https://xxgk.yczf.gov.cn/xzf/yczrzyj/fdzdgknr/zrzygsgg/202411/t20241106_2058220.shtml","evidence":"公示正文与附图","detail":"按当地山水格局、材料和建房习惯推敲落位和建筑体量。采用前核对是否有正式发布版本。"
+  },
+  {
+    "id":"CN-CQ-01","name":"重庆沙坪坝农房通用图集推荐案例","province":"重庆市","district":"沙坪坝区","coverage":"西南","place":"重庆沙坪坝","type":"主管部门手册案例","usage":"reference","license":"开放参考，训练授权待核",
+    "url":"https://www.cqspb.gov.cn/bm/qzfcxjw_64313/zwgk_64317/fdzdgknr_64319/qtfdxx/202504/W020250430672043476803.pdf#page=55","evidence":"第 3.2 节，小康型三人户及四人户案例","detail":"按家庭需要比较堂屋、客厅、阳台、老人房和生产空间。现场高差、坡地排水及其余地块条件仍需测绘。"
+  },
+  {
+    "id":"CN-SD-02","name":"临沂沂南余粮村与东高庄村现代宜居农房案例","province":"山东省","city":"临沂市","district":"沂南县","coverage":"华东","place":"临沂市沂南县余粮村、东高庄村","type":"主管部门发布","usage":"reference","license":"公开参考，训练授权待核",
+    "url":"https://lyjs.linyi.gov.cn/info/1028/78225.htm","evidence":"市住建局发布的省级案例入选报道，两村名称与标准图集段","detail":"两村可作为农房风貌与建设组织的案例入口。发布页未提供逐户户型、边界坐标或冬季采暖参数，相关设计条件仍需查村级资料。"
+  },
+  {
+    "id":"CN-AH-02","name":"芜湖南陵工山镇最美农房图集落地案例","province":"安徽省","city":"芜湖市","district":"南陵县","town":"工山镇","coverage":"华东","place":"南陵县工山镇象山村黄排组","type":"主管部门发布","usage":"reference","license":"村民免费选用，训练授权待核",
+    "url":"https://zjw.wuhu.gov.cn/xwzx/xqdt/8401301.html","evidence":"30 套推荐方案及工山镇两栋住宅的报道","detail":"图集含建筑、电气及给排水图，现场案例按家庭和地块调整。建筑面积、坡地排水及工程条件需以相应图纸和宗地资料核对。"
+  },
+  {
+    "id":"CN-HB-02","name":"黄冈罗田九资河镇农房集中连片示范","province":"湖北省","city":"黄冈市","district":"罗田县","town":"九资河镇","coverage":"华中","place":"罗田县九资河镇张家咀村与河西畈村","type":"主管部门转载项目报道","usage":"reference","license":"公开参考，训练授权待核",
+    "url":"https://zjt.hubei.gov.cn/bmdt/dtyw/szsm/202508/t20250820_5750754.shtml","evidence":"九资河镇示范点段落","detail":"可联系鄂东北片区图集，对照集中连片建设与单宗地农房的公共交通、排水和施工组织。报道未披露可量测的逐户平面。"
+  },
+  {
+    "id":"CN-GS-01","name":"甘肃省新型宜居农房建造图集","province":"甘肃省","coverage":"西北","place":"甘肃省","type":"省住建厅印发","usage":"reference","license":"禁止未经授权商业复制，训练授权待核",
+    "url":"https://zjt.gansu.gov.cn/zjt/c115381/202310/173784431/files/27fa4502fb834b1785ef6f2300ea40d3.pdf#page=1","evidence":"省住建厅印发通知与图集编制单位","detail":"作为甘肃农房建造图集的官方入口。按所在县查对应选型，核对冷季供暖、结构、地基和地震设防。"
+  },
+  {
+    "id":"CN-GD-04","name":"湛江市 2026 年农房图集征求意见稿","province":"广东省","city":"湛江市","coverage":"华南","place":"广东省湛江市","type":"主管部门征求意见稿","usage":"reference","license":"公开参考，训练授权待核",
+    "url":"https://www.zhanjiang.gov.cn/zjsfw/bmdh/jsxxw/zwgk/tzgg/content/post_2244252.html","evidence":"征求意见页列明滨海、广府、雷府三类及六份附件","detail":"沿海项目可比较滨海乡村型，核对台风季开口防护、防潮排水和通风。采用前先核对正式发布版和本户条件。"
+  },
+  {
+    "id":"CN-SC-01","name":"川西新都桥四类院落实测","province":"四川省","city":"甘孜藏族自治州","district":"康定市","town":"新都桥镇","coverage":"西南","place":"康定市新都桥镇论文实测村","type":"实测论文和开放图件","usage":"evidence","license":"CC BY 4.0，作者原创量测及图5描摹",
+    "url":"https://doi.org/10.3390/buildings12010049","evidence":"第2节、图5和表4–5，4 户冬季连续两天对照量测","detail":"比较高原近谷地风口暴露、冬季围合与日照、畜牧和家务空间。四户同村，冬季测量时段短，结论留作概念方案比选。"
+  },
+  {
+    "id":"CN-JX-03","name":"江西流坑村赣派民居内院与天井量测","province":"江西省","city":"抚州市","district":"乐安县","town":"牛田镇","coverage":"华东","place":"乐安县牛田镇流坑村","type":"点云量测论文","usage":"evidence","license":"CC BY 4.0，采用作者汇总数值",
+    "url":"https://doi.org/10.3390/land13081261","evidence":"第4.3.1节与图14，30座传统住宅的汇总指标","detail":"反映建筑围合内的小天井和串联过廊尺度。天井比例以建筑外轮廓面积为分母，分析时与宅基地开敞院落比例分开。"
+  },
+  {
+    "id":"CN-BJ-02","name":"门头沟斋堂镇京西传统村落保护","province":"北京市","district":"门头沟区","town":"斋堂镇","coverage":"华北","place":"北京市门头沟区斋堂镇爨底下、灵水等村","type":"区政府发布的既有案例","usage":"reference","license":"公开参考，训练授权待核",
+    "url":"https://www.bjmtg.gov.cn/bjmtg/zwxx/jcdt/202112/45ea3235005c407cbe90abb76273f72c.shtml","evidence":"古村落调查、保护规划与修缮段落","detail":"参考京西山村院落与坡地聚落风貌。历史片区的新建或翻建，应依据现行保护规划、村庄规划和本户审批核对。"
+  },
+  {
+    "id":"CN-GX-01","name":"广西龙脊壮寨干栏住宅 H001","province":"广西壮族自治区","city":"桂林市","district":"龙胜各族自治县","town":"龙脊镇","coverage":"华南","place":"龙脊古壮寨（村级披露）","type":"开放数据集与实测图纸","usage":"evidence","license":"CC0 1.0（Harvard Dataverse V2.0）",
+    "url":"https://doi.org/10.7910/DVN/Z5ZEYW","evidence":"首层架空与二层平面、指北与尺寸、场地表和热环境监测目录","detail":"坡地干栏、架空通风及室内热环境参考。米制宅地界址、临路邻房、审批控制线及住户需求未核实，暂不纳入整屋配对训练或盲测。"
+  }
+]

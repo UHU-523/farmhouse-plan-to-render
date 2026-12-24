@@ -1,0 +1,6 @@
+# Tested 2026-12-24 on Windows 11 / Python 3.12 x64 / Blender 5.1.2
+Flask==3.0.3
+PyMuPDF==1.28.2
+shapely==2.2.0
+pypdf==6.16.1
+ezdxf==1.4.5

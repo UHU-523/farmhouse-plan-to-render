@@ -1,0 +1,212 @@
+{
+  "340223000000": {
+    "source": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CPRECTOTCORR%2CWS10M%2CWD10M&community=AG&longitude=118.225&latitude=30.9&start=20220101&end=20241231&format=JSON&time-standard=LST",
+    "products": [
+      "MERRA2",
+      "POWER"
+    ],
+    "days": 1096,
+    "start": "2022-01-01",
+    "end": "2024-12-31",
+    "seasons": {
+      "春": {
+        "days": 276,
+        "temperature_c": 17.4,
+        "rain_mm_day": 5.31,
+        "wind_m_s": 3.5,
+        "prevailing_from": "东北"
+      },
+      "夏": {
+        "days": 276,
+        "temperature_c": 28.0,
+        "rain_mm_day": 7.17,
+        "wind_m_s": 3.2,
+        "prevailing_from": "西南"
+      },
+      "秋": {
+        "days": 273,
+        "temperature_c": 18.7,
+        "rain_mm_day": 2.97,
+        "wind_m_s": 3.4,
+        "prevailing_from": "东北"
+      },
+      "冬": {
+        "days": 271,
+        "temperature_c": 4.6,
+        "rain_mm_day": 2.41,
+        "wind_m_s": 3.4,
+        "prevailing_from": "东北"
+      }
+    },
+    "lat": 30.9,
+    "lon": 118.225
+  },
+  "350582000000": {
+    "source": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CPRECTOTCORR%2CWS10M%2CWD10M&community=AG&longitude=118.550833&latitude=24.709028&start=20220101&end=20241231&format=JSON&time-standard=LST",
+    "products": [
+      "MERRA2",
+      "POWER"
+    ],
+    "days": 1096,
+    "start": "2022-01-01",
+    "end": "2024-12-31",
+    "seasons": {
+      "春": {
+        "days": 276,
+        "temperature_c": 20.2,
+        "rain_mm_day": 6.78,
+        "wind_m_s": 6.2,
+        "prevailing_from": "东北"
+      },
+      "夏": {
+        "days": 276,
+        "temperature_c": 28.1,
+        "rain_mm_day": 7.07,
+        "wind_m_s": 4.6,
+        "prevailing_from": "西南"
+      },
+      "秋": {
+        "days": 273,
+        "temperature_c": 24.7,
+        "rain_mm_day": 3.76,
+        "wind_m_s": 8.7,
+        "prevailing_from": "东北"
+      },
+      "冬": {
+        "days": 271,
+        "temperature_c": 14.8,
+        "rain_mm_day": 2.76,
+        "wind_m_s": 9.4,
+        "prevailing_from": "东北"
+      }
+    },
+    "lat": 24.709028,
+    "lon": 118.550833
+  },
+  "440800000000": {
+    "source": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CPRECTOTCORR%2CWS10M%2CWD10M&community=AG&longitude=110.299739&latitude=21.14995&start=20220101&end=20241231&format=JSON&time-standard=LST",
+    "products": [
+      "MERRA2",
+      "POWER"
+    ],
+    "days": 1096,
+    "start": "2022-01-01",
+    "end": "2024-12-31",
+    "seasons": {
+      "春": {
+        "days": 276,
+        "temperature_c": 25.7,
+        "rain_mm_day": 4.47,
+        "wind_m_s": 4.2,
+        "prevailing_from": "东南"
+      },
+      "夏": {
+        "days": 276,
+        "temperature_c": 28.8,
+        "rain_mm_day": 11.02,
+        "wind_m_s": 3.7,
+        "prevailing_from": "南"
+      },
+      "秋": {
+        "days": 273,
+        "temperature_c": 25.0,
+        "rain_mm_day": 8.37,
+        "wind_m_s": 4.0,
+        "prevailing_from": "东北"
+      },
+      "冬": {
+        "days": 271,
+        "temperature_c": 17.6,
+        "rain_mm_day": 1.32,
+        "wind_m_s": 4.6,
+        "prevailing_from": "东北"
+      }
+    },
+    "lat": 21.14995,
+    "lon": 110.299739
+  },
+  "110109106000": {
+    "source": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CPRECTOTCORR%2CWS10M%2CWD10M&community=AG&longitude=115.652226&latitude=40.003416&start=20220101&end=20241231&format=JSON&time-standard=LST",
+    "products": [
+      "MERRA2",
+      "POWER"
+    ],
+    "days": 1096,
+    "start": "2022-01-01",
+    "end": "2024-12-31",
+    "seasons": {
+      "春": {
+        "days": 276,
+        "temperature_c": 10.1,
+        "rain_mm_day": 0.74,
+        "wind_m_s": 3.2,
+        "prevailing_from": "西北"
+      },
+      "夏": {
+        "days": 276,
+        "temperature_c": 22.6,
+        "rain_mm_day": 5.61,
+        "wind_m_s": 2.0,
+        "prevailing_from": "南"
+      },
+      "秋": {
+        "days": 273,
+        "temperature_c": 9.0,
+        "rain_mm_day": 1.04,
+        "wind_m_s": 2.6,
+        "prevailing_from": "西北"
+      },
+      "冬": {
+        "days": 271,
+        "temperature_c": -7.1,
+        "rain_mm_day": 0.16,
+        "wind_m_s": 3.5,
+        "prevailing_from": "西北"
+      }
+    },
+    "lat": 40.003416,
+    "lon": 115.652226
+  },
+  "513301102000": {
+    "source": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CPRECTOTCORR%2CWS10M%2CWD10M&community=AG&longitude=101.46553889&latitude=30.02925833&start=20220101&end=20241231&format=JSON&time-standard=LST",
+    "products": [
+      "MERRA2",
+      "POWER"
+    ],
+    "days": 1096,
+    "start": "2022-01-01",
+    "end": "2024-12-31",
+    "seasons": {
+      "春": {
+        "days": 276,
+        "temperature_c": 4.6,
+        "rain_mm_day": 2.21,
+        "wind_m_s": 3.0,
+        "prevailing_from": "西南"
+      },
+      "夏": {
+        "days": 276,
+        "temperature_c": 11.1,
+        "rain_mm_day": 5.55,
+        "wind_m_s": 2.0,
+        "prevailing_from": "南"
+      },
+      "秋": {
+        "days": 273,
+        "temperature_c": 5.1,
+        "rain_mm_day": 2.29,
+        "wind_m_s": 2.4,
+        "prevailing_from": "西南"
+      },
+      "冬": {
+        "days": 271,
+        "temperature_c": -3.0,
+        "rain_mm_day": 0.21,
+        "wind_m_s": 3.4,
+        "prevailing_from": "西南"
+      }
+    },
+    "lat": 30.02925833,
+    "lon": 101.46553889
+  }
+}

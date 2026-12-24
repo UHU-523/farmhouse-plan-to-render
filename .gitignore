@@ -1,0 +1,21 @@
+# local configuration (copy config.example.json)
+config.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# generated / runtime
+output/
+renders/
+*.log
+
+# editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
