@@ -9,6 +9,8 @@
 本仓库从**农房设计工作台 V19** 中把「平面图转效果图」功能单独拆出：保留图集 PDF 解析、实测场景重建、Blender Cycles 渲染、多风貌/多角度和 GLB 导出，移除方案生成、审图、方案展板与浏览器 3D 页面。PDF 解析和场景构建在服务端完成，网页、API 和 CLI 共用同一条渲染链路。
 
 > 需要可交互的 3D 查看与房间量测？见配套仓库：[farmhouse-plan-to-3d](https://github.com/UHU-523/farmhouse-plan-to-3d)。
+>
+> 在线介绍与下载页：[uhu-523.github.io/farmhouse-plan-to-render](https://uhu-523.github.io/farmhouse-plan-to-render/)。
 
 ![农房平面图转效果图界面](docs/screenshots/workspace.png)
 
@@ -114,6 +116,31 @@ python3 -m venv .venv
 - 默认上传上限 16 MiB（`max_upload_mb`），仅支持 PDF，不支持加密或扫描图片式图纸。
 - 本工具用于方案展示与设计沟通，不替代施工图、专业审图和现场复核。
 
+## Blender 插件
+
+在 Blender 4.4+ / 5.x 内直接使用 Farmhouse：从 PDF 生成可编辑的 3D 场景，并调用本机服务渲染效果图。
+
+- 下载安装包：[farmhouse-plan-to-blender-1.0.0.zip](https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.1.0/farmhouse-plan-to-blender-1.0.0.zip)
+- 在线介绍与下载页：[uhu-523.github.io/farmhouse-plan-to-render](https://uhu-523.github.io/farmhouse-plan-to-render/)
+- 插件详细说明：[plugins/blender/farmhouse_plan_to_blender/README.md](plugins/blender/farmhouse_plan_to_blender/README.md)
+
+### 安装
+
+1. 先按下文启动本机服务（`start.cmd` 或 `python app.py`）。
+2. 下载上面的 `.zip`，**不要解压**。
+3. Blender：`编辑 > 偏好设置 > 插件` → 右上角下拉菜单 / `Get Extensions` 的 `Install from Disk…` → 选择该 zip。
+4. 启用 **Farmhouse Plan Tools**；在 3D 视图按 `N`，切换到侧栏 **农房** 页签。
+5. 填写 PDF 路径，点击「导入平面图到 Blender」或「渲染效果图」。
+
+### 功能
+
+- **导入 3D**：调用 `/api/model`，在同一份 PDF 基础上生成分层集合（场地 / 各层 / 屋顶）与独立构件组，并赋予基础材质；按 `trees` 数据补充简化树木。
+- **渲染效果图**：调用本机 `/api/render`，完成后把 PNG 保存到 PDF 目录或指定输出目录，并在面板显示完整路径。
+- **注意**：渲染以原始 PDF 为准，不会渲染你在 Blender 中手动修改的场景；如需使用修改后的场景，请直接在 Blender 内渲染。
+- **环境**：Blender 4.4+ / 5.x（已在 5.1.2 安装测试）；插件只使用 Blender 内置 Python 标准库。
+
+SketchUp 插件在配套仓库：[farmhouse-plan-to-3d · SketchUp 扩展](https://github.com/UHU-523/farmhouse-plan-to-3d/tree/main/plugins/sketchup)。
+
 ## 配置
 
 配置模板：[config.example.json](config.example.json)。复制为 `config.json` 后按需修改（已加入 `.gitignore`）：
@@ -191,6 +218,7 @@ Blender 自动查找顺序：`BLENDER_EXE` / `PLANRENDER_BLENDER_EXE` → `C:\Pr
 | GET | `/api/health` | 服务、Blender、风格/机位/档位清单 |
 | GET | `/api/sample` | 下载示例 PDF |
 | POST | `/api/analyze` | 解析 PDF 返回摘要 |
+| POST | `/api/model` | 返回完整解析结果与实测几何（供 Blender 插件等使用） |
 | POST | `/api/render` | 上传 PDF 与参数，排队渲染 |
 | GET | `/api/render/status/<id>` | 轮询状态并取回 `url` / `glb_url` |
 | GET | `/renders/<id>.png`、`.glb` | 读取渲染结果 |
@@ -227,6 +255,7 @@ farmhouse-plan-to-render/
 ├─ vendor/                    conceptdesign、py_straight_skeleton 及许可
 ├─ data/                      解析时读取的规则与区域参考
 ├─ assets/textures/           Blender 材质贴图
+├─ plugins/blender/            Blender 插件源码、安装说明与构建脚本
 ├─ web/                       网页工作台（HTML/CSS/JS，无框架）
 ├─ docs/                      使用、配置、API 文档
 ├─ samples/                   示例 PDF
@@ -273,10 +302,10 @@ $env:RUN_BLENDER_TESTS = '1'
 - 样例解析、摘要、实测模型判断、风格预览重算几何、家具过滤；
 - 测量场景的机位/档位/分辨率与 GLB 开关；
 - 无效参数、无效 PDF；
-- `/api/health`、`/api/sample`、`/api/analyze`、未知任务与非法文件名；
+- `/api/health`、`/api/sample`、`/api/analyze`、`/api/model`、未知任务与非法文件名；
 - 可选的 Blender 集成测试：快速档渲染、PNG 读取、GLB 关闭时为空。
 
-当前基线：Windows 11 / Python 3.12.7 / Blender 5.1.2，**12 项测试全部通过**（其中 1 项 Blender 测试需 `RUN_BLENDER_TESTS=1`）。
+当前基线：Windows 11 / Python 3.12.7 / Blender 5.1.2，**14 项测试全部通过**（其中 1 项 Blender 测试需 `RUN_BLENDER_TESTS=1`）。
 
 ## 隐私与安全
 

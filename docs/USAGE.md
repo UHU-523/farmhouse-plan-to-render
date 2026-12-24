@@ -218,3 +218,9 @@ http://127.0.0.1:8771/?sample=1&render=1
 - 上传的图纸只在当次请求中解析，不保存到服务端；渲染文件只保存在本机 `output/renders/`。
 - 本工具不访问任何云端 AI 模型或图像生成 API，不需要 API Key。
 - 页面与接口默认限制在本机回环；开启局域网共享前请评估风险。
+
+## 12. Blender 插件与在线页面
+
+- 下载 Blender 插件（`.zip`）与完整工具：[Release v1.1.0](https://github.com/UHU-523/farmhouse-plan-to-render/releases/tag/v1.1.0)。
+- 插件需要本机渲染服务和 Blender 4.4+ / 5.x。安装后在 3D 视图按 `N`，打开 **农房** 侧栏，可导入 3D 场景或提交效果图渲染。
+- 插件里的「渲染效果图」以原始 PDF 为准，不会渲染你在 Blender 中修改过的场景；详细步骤见 [plugins/blender/farmhouse_plan_to_blender/README.md](../plugins/blender/farmhouse_plan_to_blender/README.md)；在线介绍与下载页：<https://uhu-523.github.io/farmhouse-plan-to-render/>。

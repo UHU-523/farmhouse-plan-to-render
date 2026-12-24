@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>农房平面图转效果图 · 本机 Blender Cycles 与 Blender 插件</title>
+  <meta name="description" content="下载农房平面图转效果图完整工具与 Blender 插件（.zip）。上传农房方案图集 PDF，在本机 Blender Cycles 生成照片级效果图，支持 8 种建筑风貌、5 个机位、3 档质量，完全离线。">
+  <link rel="canonical" href="https://uhu-523.github.io/farmhouse-plan-to-render/">
+  <meta name="theme-color" content="#f5f1e7">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Farmhouse Plan → Render">
+  <meta property="og:title" content="农房平面图转效果图 · 下载与 Blender 插件">
+  <meta property="og:description" content="上传农房方案图集 PDF，在本机 Blender Cycles 生成照片级效果图。8 种风貌、5 个机位、3 档质量，完全离线。">
+  <meta property="og:url" content="https://uhu-523.github.io/farmhouse-plan-to-render/">
+  <meta property="og:image" content="https://uhu-523.github.io/farmhouse-plan-to-render/screenshots/sample-render.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body class="theme-render">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="农房平面图转效果图 · 返回顶部">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.5 8.5h4l1.6-2h5.8l1.6 2h4v10.5h-17z"/>
+            <circle cx="12" cy="13.2" r="3.2"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>农房平面图转效果图</strong>
+          <small>Farmhouse Plan → Render</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="#features">功能</a>
+        <a href="#plugin">Blender 插件</a>
+        <a href="#gallery">截图</a>
+        <a href="#start">使用</a>
+        <a href="https://github.com/UHU-523/farmhouse-plan-to-render" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+      <a class="header-cta" href="https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.1.0/farmhouse-plan-to-blender-1.0.0.zip" target="_blank" rel="noopener">下载插件 ↓</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Local Cycles · Blender extension · MIT</p>
+          <h1 id="hero-title">
+            <span class="h1-line">上传方案图集，</span>
+            <span class="h1-line accent-text">在本机 Blender 里</span>
+            <span class="h1-line accent-text">得到照片级效果图。</span>
+          </h1>
+          <p class="lede">解析 PDF、重建实测场景、用你电脑上的 Blender Cycles 渲染。支持 8 种建筑风貌、5 个机位、3 档质量，输出 PNG 与可选 GLB；也可以把工作流带进 Blender 插件。</p>
+          <div class="hero-actions">
+            <a class="button button--primary" href="https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.1.0/farmhouse-plan-to-blender-1.0.0.zip" target="_blank" rel="noopener">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5v9.2m0 0 3.2-3.2M10 12.7 6.8 9.5M4 16.5h12"/></svg>
+              下载 Blender 插件 (.zip)
+            </a>
+            <a class="button button--secondary" href="https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.1.0/farmhouse-plan-to-render-v1.1.0.zip" target="_blank" rel="noopener">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5h13v10h-13zM3.5 6.5v-3h5l1.6 2h6.4v1"/></svg>
+              下载完整工具
+            </a>
+            <a class="button button--ghost" href="https://github.com/UHU-523/farmhouse-plan-to-render" target="_blank" rel="noopener">在 GitHub 查看 <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="hero-meta">
+            <span><span class="dot" aria-hidden="true"></span>完整工具 v1.1.0</span>
+            <span><span class="dot" aria-hidden="true"></span>Blender 插件 v1.0.0</span>
+            <span><span class="dot" aria-hidden="true"></span>Blender 4.4+ / 5.x</span>
+            <span><span class="dot" aria-hidden="true"></span>MIT License</span>
+          </p>
+          <p class="hero-note">插件依赖本机渲染服务：请先下载完整工具并运行 <span class="inline-code">start.cmd</span>（默认 <span class="inline-code">http://127.0.0.1:8771</span>），并确保本机已安装 Blender。</p>
+        </div>
+        <div class="hero-visual">
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="browser-address">127.0.0.1:8771 · 本机 Cycles 渲染</span>
+            </div>
+            <img class="browser-shot browser-shot--render" src="assets/pages/sample-render.webp" width="1440" height="900" alt="农房方案图集的 Blender Cycles 效果图：白墙黛瓦的两层农房与院落" fetchpriority="high">
+          </div>
+          <span class="hero-side-tag"><span class="status-dot" aria-hidden="true"></span>示例图纸 · 苏式园林 / 东南主视角 / 快速档</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="关键数据">
+      <div class="container stats-grid">
+        <div class="stat"><strong>8</strong><span>种建筑风貌</span></div>
+        <div class="stat"><strong>5</strong><span>个预设机位</span></div>
+        <div class="stat"><strong>3</strong><span>档渲染质量</span></div>
+        <div class="stat"><strong>0</strong><span>云端依赖</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">What you get</p>
+          <h2 id="features-title">从方案图集到照片级效果图</h2>
+          <p>从农房设计工作台 V19 拆出的效果图能力：保留解析、场景重建和 Blender Cycles 渲染，网页、API 与 CLI 共用同一条本机链路。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="card-index">01</span>
+            <h3>在本机渲染</h3>
+            <p>调用本机 Blender Cycles，效果图和 GLB 都在自己电脑上生成；不上传云端，不需要 API Key，不接入在线生图服务。</p>
+          </article>
+          <article class="feature-card">
+            <span class="card-index">02</span>
+            <h3>8 种建筑风貌</h3>
+            <p>新中式、江南、浙东、现代、闽南、徽派、苏式园林、欧式。带风貌参数的图集可按新风貌重算屋面、门廊与檐口。</p>
+          </article>
+          <article class="feature-card">
+            <span class="card-index">03</span>
+            <h3>PNG + GLB</h3>
+            <p>默认同时导出渲染图和可继续编辑的 GLB 模型，可单独关闭 GLB；3 档质量从快速构图到高清出图。</p>
+          </article>
+          <article class="feature-card">
+            <span class="card-index">04</span>
+            <h3>Blender 插件</h3>
+            <p>在 Blender 侧栏里导入分层构件组，或直接触发本机渲染。示例图纸已验证 127 个构件组 / 26,348 个面。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--plugin" id="plugin" aria-labelledby="plugin-title">
+      <div class="container">
+        <div class="plugin-panel">
+          <div class="plugin-grid">
+            <div>
+              <p class="eyebrow">Blender Add-on · v1.0.0</p>
+              <h2 id="plugin-title">把 Farmhouse 放进 Blender 侧栏。</h2>
+              <p>不离开 Blender 也能导入场景和出图：插件从本机服务读取实测几何，生成原生对象与材质；再通过服务提交 Cycles 渲染。</p>
+              <ol class="plugin-points">
+                <li>
+                  <span class="num" aria-hidden="true">1</span>
+                  <div><strong>启动本机渲染服务</strong><span>解压完整工具后运行 <span class="inline-code">start.cmd</span>，确认已识别到 Blender。默认服务地址 <span class="inline-code">http://127.0.0.1:8771</span>。</span></div>
+                </li>
+                <li>
+                  <span class="num" aria-hidden="true">2</span>
+                  <div><strong>安装 Blender 插件</strong><span>Blender：<span class="inline-code">编辑 › 偏好设置 › 插件 › Install from Disk…</span>（或 <span class="inline-code">Get Extensions</span> 的从磁盘安装），选择 ZIP 并启用 <span class="inline-code">Farmhouse Plan Tools</span>。</span></div>
+                </li>
+                <li>
+                  <span class="num" aria-hidden="true">3</span>
+                  <div><strong>在 3D 视图按 N</strong><span>侧栏切到「农房」页签，选择 PDF：可以导入分层 3D 场景，也可以调用服务渲染效果图。</span></div>
+                </li>
+              </ol>
+              <div class="plugin-actions">
+                <a class="button button--gold" href="https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.1.0/farmhouse-plan-to-blender-1.0.0.zip" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5v9.2m0 0 3.2-3.2M10 12.7 6.8 9.5M4 16.5h12"/></svg>
+                  下载 Blender 插件
+                </a>
+                <a class="button button--outline-light" href="https://github.com/UHU-523/farmhouse-plan-to-render/blob/main/plugins/blender/farmhouse_plan_to_blender/README.md" target="_blank" rel="noopener">插件说明 ↗</a>
+              </div>
+              <p class="plugin-compat">
+                <span><span class="dot" aria-hidden="true"></span>Blender 4.4+ / 5.x</span>
+                <span><span class="dot" aria-hidden="true"></span>ZIP · ~13 KB</span>
+                <span><span class="dot" aria-hidden="true"></span>本机服务 8771</span>
+                <span><span class="dot" aria-hidden="true"></span>MIT</span>
+              </p>
+              <p class="plugin-note">说明：渲染效果图以原始 PDF 为准，不会渲染你在 Blender 中手动修改的场景；若要渲染修改后的场景，请直接使用 Blender 原生渲染。导入使用基础编辑材质，照片级材质由服务的 Cycles 管线生成。</p>
+            </div>
+            <div class="file-card">
+              <div class="file-head">
+                <span class="file-badge" aria-hidden="true">ZIP</span>
+                <div>
+                  <h3>farmhouse-plan-to-blender-1.0.0.zip</h3>
+                  <p>Blender Add-on · v1.0.0 · ~13 KB</p>
+                </div>
+              </div>
+              <a class="button button--primary button--block" href="https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.1.0/farmhouse-plan-to-blender-1.0.0.zip" target="_blank" rel="noopener">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5v9.2m0 0 3.2-3.2M10 12.7 6.8 9.5M4 16.5h12"/></svg>
+                下载 .zip
+              </a>
+              <div class="file-divider"></div>
+              <ol class="file-steps">
+                <li>先运行完整工具并保持本机渲染服务在线。</li>
+                <li>下载 ZIP，不要解压。</li>
+                <li>Blender：偏好设置 › 插件 › Install from Disk，选择 ZIP；启用后按 N 打开「农房」侧栏。</li>
+              </ol>
+              <div class="verified">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.4 3.4 7.6-7.8"/></svg>
+                <span>已在本机 Blender 5.1.2 实际安装并验证：导入 127 个构件组 / 26,348 个面；通过插件提交快速档渲染，10 秒完成并保存 PNG。</span>
+              </div>
+              <div class="file-links">
+                <a href="https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.1.0/farmhouse-plan-to-render-v1.1.0.zip" target="_blank" rel="noopener">完整工具 (.zip)</a>
+                <a href="https://github.com/UHU-523/farmhouse-plan-to-render/releases/tag/v1.1.0" target="_blank" rel="noopener">Release 与 SHA256</a>
+                <a href="https://github.com/UHU-523/farmhouse-plan-to-render/blob/main/plugins/blender/farmhouse_plan_to_blender/README.md" target="_blank" rel="noopener">插件 README</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Screenshots</p>
+          <h2 id="gallery-title">工作台、图纸预览与渲染结果</h2>
+          <p>以下画面来自示例 PDF（苏式园林，2 层 / 21 个房间）的实际运行；点击可放大查看。</p>
+        </div>
+        <div class="gallery-grid gallery-grid--mosaic">
+          <figure class="shot-card shot-card--wide">
+            <button class="shot-button" type="button" data-lightbox data-full="assets/pages/workspace.webp" data-caption="效果图工作台：上传 PDF、选择风貌/机位/质量，并查看渲染结果" aria-label="放大查看效果图工作台截图">
+              <img src="assets/pages/workspace.webp" width="1480" height="920" loading="lazy" decoding="async" alt="效果图工作台：左侧上传 PDF 与参数面板，右侧显示渲染结果和生成记录">
+            </button>
+            <figcaption>
+              <strong>效果图工作台</strong>
+              <span>上传、识别摘要、风貌与机位、生成记录和结果下载</span>
+            </figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-button shot-button--render" type="button" data-lightbox data-full="assets/pages/sample-render.webp" data-caption="本机 Cycles 渲染结果：示例图纸，苏式园林，东南主视角，快速档" aria-label="放大查看渲染结果截图">
+              <img src="assets/pages/sample-render.webp" width="1440" height="900" loading="lazy" decoding="async" alt="本机 Blender Cycles 渲染结果：苏式园林农房，东南主视角">
+            </button>
+            <figcaption>
+              <strong>Cycles 渲染结果</strong>
+              <span>示例图纸 · 苏式园林 · 东南主视角 · 快速档</span>
+            </figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-button" type="button" data-lightbox data-full="assets/pages/plan-preview.webp" data-caption="PDF 图纸预览与页绑定信息" aria-label="放大查看 PDF 图纸预览截图">
+              <img src="assets/pages/plan-preview.webp" width="1480" height="920" loading="lazy" decoding="async" alt="PDF 图纸预览页面：显示方案图集的原页内容与页绑定状态">
+            </button>
+            <figcaption>
+              <strong>PDF 图纸预览</strong>
+              <span>查看图纸原页与页绑定，提交前确认解析来源</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--muted" id="start" aria-labelledby="start-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Get started</p>
+          <h2 id="start-title">三步出第一张效果图。</h2>
+          <p>完整工具是一个本地源码包；Windows 上双击即可启动，macOS / Linux 也可用 Python 方式运行。</p>
+        </div>
+        <div class="start-grid">
+          <div class="steps-card">
+            <h3>本地运行</h3>
+            <ol class="steps">
+              <li>
+                <span class="step-number" aria-hidden="true">1</span>
+                <div>
+                  <strong>准备环境并解压工具</strong>
+                  <p>安装 Python 3.10+ 和 Blender 4.4+ / 5.x，下载并解压 <code>farmhouse-plan-to-render-v1.1.0.zip</code>。服务会自动查找本机 Blender，也可在配置里指定路径。</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-number" aria-hidden="true">2</span>
+                <div>
+                  <strong>启动本机服务</strong>
+                  <p>Windows 双击 <code>start.cmd</code>；macOS / Linux 运行 <code>./start.sh</code>。首次启动会自动创建虚拟环境并安装依赖，随后打开 <code>http://127.0.0.1:8771/</code>。</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-number" aria-hidden="true">3</span>
+                <div>
+                  <strong>上传 PDF 或使用 Blender 插件</strong>
+                  <p>在浏览器上传方案图集，选择风貌、机位、质量并提交渲染；或者安装上方下载的 ZIP，在 Blender 内完成导入与渲染。</p>
+                </div>
+              </li>
+            </ol>
+            <div class="code-box">
+              <div class="code-head">
+                <span class="code-label">启动命令</span>
+                <button class="copy-button" type="button" data-copy-target="start-commands">复制</button>
+              </div>
+              <pre><code id="start-commands">start.cmd
+
+# macOS / Linux
+./start.sh
+
+# 或者手动运行
+python app.py --open</code></pre>
+            </div>
+          </div>
+          <div class="side-stack">
+            <div class="requirements-card">
+              <h3>你需要准备</h3>
+              <ul class="check-list">
+                <li>Windows 10/11（推荐），或 macOS / Linux</li>
+                <li>Python 3.10+</li>
+                <li>Blender 4.4+ / 5.x，且该 Blender 能被本机服务找到</li>
+                <li>CPU 也能渲染；标准 / 高清档在 CPU 上可能需要数分钟</li>
+                <li>不需要 GPU，也不需要 API Key</li>
+              </ul>
+            </div>
+            <div class="download-card">
+              <h3>下载完整工具</h3>
+              <p>源码包包含渲染服务、Web 工作台、CLI、文档、测试与 Blender 插件源码。默认快速档 960×600，适合先确认构图。</p>
+              <div class="download-actions">
+                <a class="button button--primary" href="https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.1.0/farmhouse-plan-to-render-v1.1.0.zip" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5v9.2m0 0 3.2-3.2M10 12.7 6.8 9.5M4 16.5h12"/></svg>
+                  完整工具 (.zip)
+                </a>
+                <a class="button button--secondary" href="https://github.com/UHU-523/farmhouse-plan-to-render/releases/tag/v1.1.0" target="_blank" rel="noopener">Release 页</a>
+              </div>
+              <div class="text-link-row">
+                <a href="https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.1.0/farmhouse-plan-to-blender-1.0.0.zip" target="_blank" rel="noopener">Blender 插件 (.zip) ↗</a>
+                <a href="https://github.com/UHU-523/farmhouse-plan-to-render/blob/main/docs/USAGE.md" target="_blank" rel="noopener">使用说明 ↗</a>
+                <a href="https://github.com/UHU-523/farmhouse-plan-to-render" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="companion-title">
+      <div class="container companion-card">
+        <div>
+          <h2 id="companion-title">想先看 3D、房间量测与图纸核对？</h2>
+          <p>配套仓库 <a href="https://github.com/UHU-523/farmhouse-plan-to-3d" target="_blank" rel="noopener">farmhouse-plan-to-3d</a> 提供可旋转的 WebGL 整院 3D、逐房尺寸、图纸与模型比对，以及 SketchUp 插件；同样完全在本机运行。</p>
+        </div>
+        <a class="button button--primary" href="https://uhu-523.github.io/farmhouse-plan-to-3d/" target="_blank" rel="noopener">打开 3D 页面 <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="section section--muted" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">下载前你可能想知道</h2>
+        </div>
+        <div class="faq-wrap">
+          <div class="faq-list">
+            <details>
+              <summary>这个网页能直接在线渲染吗？</summary>
+              <div class="faq-answer">
+                <p>不能。这是静态介绍与下载页，不运行 Python 或 Blender 后端。渲染时需要下载完整工具，在本机启动服务，并调用你电脑上的 Blender。这样图纸和结果都不会离开本机。</p>
+              </div>
+            </details>
+            <details>
+              <summary>必须自己安装 Blender 吗？</summary>
+              <div class="faq-answer">
+                <p>是的，渲染由本机 Blender 完成。支持 Blender 4.4+ / 5.x，当前在 Blender 5.1.2 上测试。Web 工作台、API 和 CLI 只是调用它的界面。</p>
+              </div>
+            </details>
+            <details>
+              <summary>Blender 插件会渲染我改过的场景吗？</summary>
+              <div class="faq-answer">
+                <p>不会。插件里的「渲染效果图」按钮以原始 PDF 为准，调用服务的场景生成和 Cycles 管线，不会读取你当前 Blender 场景中的修改。要在修改后的场景上出图，请直接使用 Blender 原生渲染。</p>
+              </div>
+            </details>
+            <details>
+              <summary>需要 GPU 或 API Key 吗？</summary>
+              <div class="faq-answer">
+                <p>不需要 API Key，也不需要在线生图服务。没有独立显卡时，CPU 也能完成 Cycles 渲染，只是标准 / 高清档可能需要数分钟；先用快速档确认构图更高效。</p>
+              </div>
+            </details>
+            <details>
+              <summary>为什么服务提示找不到 Blender？</summary>
+              <div class="faq-answer">
+                <p>服务会按环境变量、Blender 安装目录和 PATH 自动查找。如果仍提示找不到，请在 <span class="inline-code">config.json</span> 设置 <span class="inline-code">blender_exe</span> 为绝对路径后重启服务，或运行 <span class="inline-code">python app.py --check</span> 自检。</p>
+              </div>
+            </details>
+            <details>
+              <summary>渲染结果保存在哪里？</summary>
+              <div class="faq-answer">
+                <p>Web 工作台和 CLI 默认把结果保存在完整工具的 <span class="inline-code">output/renders/</span>，并在页面显示 PNG 与 GLB 下载。Blender 插件会把 PNG 保存到 PDF 所在目录，或你指定的输出目录，并在侧栏显示完整路径。</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="footer-brand" href="#top">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.5 8.5h4l1.6-2h5.8l1.6 2h4v10.5h-17z"/>
+                <circle cx="12" cy="13.2" r="3.2"/>
+              </svg>
+            </span>
+            <strong>农房平面图转效果图</strong>
+          </a>
+          <p class="footer-blurb">把农房方案图集 PDF 交给本机 Blender Cycles，生成照片级效果图。独立、本地优先，不需要 API Key，也不依赖云端服务。</p>
+        </div>
+        <div class="footer-col">
+          <h3>工具与文档</h3>
+          <ul>
+            <li><a href="https://github.com/UHU-523/farmhouse-plan-to-render" target="_blank" rel="noopener">GitHub 仓库</a></li>
+            <li><a href="https://github.com/UHU-523/farmhouse-plan-to-render/releases/tag/v1.1.0" target="_blank" rel="noopener">v1.1.0 Release</a></li>
+            <li><a href="https://github.com/UHU-523/farmhouse-plan-to-render/blob/main/docs/USAGE.md" target="_blank" rel="noopener">使用说明</a></li>
+            <li><a href="https://github.com/UHU-523/farmhouse-plan-to-render/blob/main/docs/CONFIGURATION.md" target="_blank" rel="noopener">配置说明</a></li>
+            <li><a href="https://github.com/UHU-523/farmhouse-plan-to-render/blob/main/docs/API.md" target="_blank" rel="noopener">API 文档</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>配套工具</h3>
+          <ul>
+            <li><a href="https://uhu-523.github.io/farmhouse-plan-to-3d/" target="_blank" rel="noopener">3D 页面</a></li>
+            <li><a href="https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.1.0/farmhouse-plan-to-sketchup-1.0.0.rbz" target="_blank" rel="noopener">SketchUp 插件下载</a></li>
+            <li><a href="https://github.com/UHU-523/farmhouse-plan-to-render/blob/main/plugins/blender/farmhouse_plan_to_blender/README.md" target="_blank" rel="noopener">Blender 插件说明</a></li>
+            <li><a href="https://github.com/UHU-523/farmhouse-plan-to-render/issues" target="_blank" rel="noopener">问题反馈</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 UHU-523 · 代码以 MIT 许可发布。</span>
+        <span>本页为静态介绍与下载页 · Blender 渲染后端在你自己的电脑上运行。</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截图预览" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭截图预览">×</button>
+    <div class="lightbox-inner">
+      <img class="lightbox-image" id="lightbox-image" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+</body>
+</html>

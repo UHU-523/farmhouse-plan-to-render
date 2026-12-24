@@ -1,5 +1,29 @@
 # 更新记录
 
+## v1.1.0 — 2026-12-25
+
+新增 Blender 插件与在线下载页。
+
+### 新增
+
+- **Blender 插件（v1.0.0）**：支持 Blender 4.4+ / 5.x。可从 PDF 导入分层集合和独立构件组（墙体、门窗、屋面、院落等），赋予基础材质，并按 `trees` 数据补充简化树木。
+- 插件可调用本机 `/api/render` 渲染效果图，完成后自动下载 PNG、保存到 PDF 目录或指定输出目录，并在面板显示路径。
+- 新增 `POST /api/model` 接口，返回完整解析结果与实测几何，供 Blender 插件和其他本地客户端使用。
+- 插件构建脚本 `plugins/blender/build_addon.py`、安装说明与许可证。
+- GitHub Pages 静态介绍与下载页：`https://uhu-523.github.io/farmhouse-plan-to-render/`。
+
+### 变更
+
+- 服务版本提升至 `1.1.0`；`/api/health` 增加 `features` 功能清单。
+- README、API 文档与示例界面说明补充插件下载与安装方式。
+- 测试增至 14 项。
+
+### 测试
+
+- Windows 11 / Python 3.12.7 / Blender 5.1.2，14 项测试通过；其中 Blender 集成测试需 `RUN_BLENDER_TESTS=1`。
+- 在 Blender 5.1.2 中实际安装插件并导入示例 PDF：127 个构件组、26,348 个面、2 层 + 屋顶 + 场地；通过插件提交快速档渲染并保存 PNG。
+- 新增 `/api/model` 接口测试（原图与指定风貌预览）。
+
 ## v1.0.0 — 2026-12-24
 
 首个独立发布版本，从农房设计工作台 V19 中拆出「平面图转效果图」功能。

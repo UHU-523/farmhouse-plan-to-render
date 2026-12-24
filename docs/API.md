@@ -10,6 +10,7 @@
 | GET | `/api/health` | 服务、Blender 与可选 UI 配置 |
 | GET | `/api/sample` | 下载内置示例 PDF |
 | POST | `/api/analyze` | 解析 PDF 并返回摘要 |
+| POST | `/api/model` | 返回完整解析结果与实测几何（插件用） |
 | POST | `/api/render` | 解析 PDF、验证参数、排队渲染 |
 | GET | `/api/render/status/<id>` | 查询渲染任务状态与结果 |
 | GET | `/renders/<id>.png` | 读取渲染 PNG |
@@ -23,7 +24,8 @@
 ```json
 {
   "service": "farmhouse-plan-to-render",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "features": ["plan-pdf-to-render", "model-geometry", "blender-addon"],
   "blender": {
     "found": true,
     "path": "C:\\Program Files\\Blender Foundation\\Blender 5.1\\blender.exe",
@@ -77,7 +79,7 @@
 }
 ```
 
-> 与 3D 项目不同，这里**不返回几何网格**，只返回摘要，避免网页端传输大 JSON。
+> 与 3D 项目不同，这里**不返回几何网格**，只返回摘要，避免网页端传输大 JSON；需要完整几何请使用 `POST /api/model`。
 
 错误：
 
@@ -87,6 +89,31 @@
 | 403 | 跨源调用 |
 | 413 | 超过 `max_upload_mb` |
 | 422 | PDF 解析失败或不受支持 |
+
+## POST `/api/model`
+
+返回完整解析结果和实测几何，供 Blender 插件等本地客户端使用；**不启动 Blender**。请求为 `multipart/form-data`：
+
+| 字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `file` | 是 | 方案图集 PDF |
+| `preview_style` | 否 | 8 个风格键之一；按指定风貌重算几何 |
+
+成功返回 200，结构与 3D 项目的 `/api/3d/parse` 响应一致，主要字段：
+
+| 字段 | 说明 |
+| --- | --- |
+| `style_key` | 实际使用的风貌键 |
+| `floors` | 楼层数 |
+| `page_binding` | 页面证据绑定是否通过 |
+| `room_schedule` | 房间清单（若图纸提供） |
+| `measured.exact` | 是否为精确实测几何 |
+| `measured.angle` | 图纸角度（度），插件导入时需应用 |
+| `measured.meshes` | 构件数组，每项含 `name`、`mat`、`level`、`v`（顶点 XYZ，米）和 `f`（三角面索引） |
+| `measured.trees` | 树木数组，每项为 `[x, y, scale]` |
+| `measured.warnings` | 解析警告 |
+
+Blender 插件先调用 `/api/model` 获取这些网格，再在 Blender 内创建原生网格和材质。错误响应与 `/api/analyze` 相同；指定 `preview_style` 但图纸没有可重算的风貌参数时返回 422。
 
 ## POST `/api/render`
 

@@ -94,6 +94,7 @@ def health():
     return jsonify(
         service=APP_NAME,
         version=APP_VERSION,
+        features=['plan-pdf-to-render', 'model-geometry', 'blender-addon'],
         blender=render_service.blender_status(),
         styles=[{'key': key, 'label': value['label'], 'wall': value['wall'], 'roof': value['roof']}
                 for key, value in render_service.STYLES.items()],
@@ -165,6 +166,24 @@ def analyze_plan():
         return jsonify(error=str(exc)), 422
     except Exception as exc:
         app.logger.info('PDF analyze rejected (%s)', type(exc).__name__)
+        return jsonify(error='图纸解析失败，请确认是工作台导出的方案图集 PDF。'), 422
+
+
+@app.post('/api/model')
+def model_geometry():
+    """Return the parsed measured geometry for native-plugin integrations."""
+    from pdf_site_parser import StaleSheetError, parse_pdf
+
+    data, filename, error = _upload()
+    if error:
+        return jsonify(error=error[0]), error[1]
+    preview_style = request.form.get('preview_style') or None
+    try:
+        return jsonify(parse_pdf(data, preview_style=preview_style))
+    except StaleSheetError as exc:
+        return jsonify(error=str(exc)), 422
+    except Exception as exc:
+        app.logger.info('Model request rejected (%s)', type(exc).__name__)
         return jsonify(error='图纸解析失败，请确认是工作台导出的方案图集 PDF。'), 422
 
 

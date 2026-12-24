@@ -70,6 +70,29 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(bad.status_code, 422)
         self.assertIn('error', bad.get_json())
 
+    def test_model_geometry(self):
+        response = self.client.post(
+            '/api/model',
+            data={'file': (io.BytesIO(self.pdf), 'sample-plan.pdf')},
+            content_type='multipart/form-data',
+        )
+        self.assertEqual(response.status_code, 200)
+        payload = response.get_json()
+        self.assertTrue(payload['page_binding'])
+        self.assertTrue(payload['measured']['exact'])
+        self.assertGreater(len(payload['measured']['meshes']), 50)
+
+    def test_model_geometry_style_preview(self):
+        response = self.client.post(
+            '/api/model',
+            data={'file': (io.BytesIO(self.pdf), 'sample-plan.pdf'), 'preview_style': 'huizhou'},
+            content_type='multipart/form-data',
+        )
+        self.assertEqual(response.status_code, 200)
+        payload = response.get_json()
+        self.assertEqual(payload['style_key'], 'huizhou')
+        self.assertTrue(payload['style_preview'])
+
     def test_bad_status_and_file_names(self):
         self.assertEqual(self.client.get('/api/render/status/not-a-job').status_code, 404)
         self.assertEqual(self.client.get('/renders/not-a-file.png').status_code, 404)
