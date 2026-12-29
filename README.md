@@ -2,7 +2,7 @@
 
 **同一栋房子，站在院门前看立面，换到空中看屋顶。** 用一份方案图集连续渲染五个角度，下载单张 PNG、机位对照图，或把模型带进 Blender 继续设计。
 
-[下载完整工具](https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.2.0/farmhouse-plan-to-render-v1.2.0.zip) · [Blender 插件](https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.2.0/farmhouse-plan-to-blender-1.1.0.zip) · [查看示例图集](samples/sample-plan.pdf)
+[下载完整工具](https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.2.1/farmhouse-plan-to-render-v1.2.1.zip) · [Blender 插件](https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.2.1/farmhouse-plan-to-blender-1.1.0.zip) · [查看示例图集](samples/sample-plan.pdf)
 
 > 请先准备本机 Blender 和带内嵌模型的农房方案图集。部分旧版图纸只能推断简化几何，扫描件和普通 CAD 打印 PDF 无法保证识别。插件依赖本机服务。第一次试用可直接载入仓库示例。
 
@@ -10,7 +10,7 @@
 [![Python](https://img.shields.io/badge/python-3.10%2B-2b7c66.svg)](requirements.txt)
 [![Blender](https://img.shields.io/badge/Blender-4.4%2B%20%2F%205.x-2b7c66.svg)](https://www.blender.org/download/)
 
-独立工具源自农房设计工作台 V19，v1.2.0 同步了 V33 的窗组构造。图纸解析和场景计算在本机完成。
+独立工具源自农房设计工作台 V19，v1.2.1 同步了 V33 的窗组构造。图纸解析和场景计算在本机完成。
 
 > 需要可交互的 3D 查看与房间量测？见配套仓库：[farmhouse-plan-to-3d](https://github.com/UHU-523/farmhouse-plan-to-3d)。
 >
@@ -148,7 +148,7 @@ python3 -m venv .venv
 
 在 Blender 4.4+ / 5.x 内直接使用 Farmhouse：从 PDF 生成可编辑的 3D 场景，并调用本机服务渲染效果图。
 
-- 下载安装包：[farmhouse-plan-to-blender-1.1.0.zip](https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.2.0/farmhouse-plan-to-blender-1.1.0.zip)
+- 下载安装包：[farmhouse-plan-to-blender-1.1.0.zip](https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.2.1/farmhouse-plan-to-blender-1.1.0.zip)
 - 在线介绍与下载页：[uhu-523.github.io/farmhouse-plan-to-render](https://uhu-523.github.io/farmhouse-plan-to-render/)
 - 插件详细说明：[plugins/blender/farmhouse_plan_to_blender/README.md](plugins/blender/farmhouse_plan_to_blender/README.md)
 

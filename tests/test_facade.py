@@ -60,3 +60,13 @@ class FacadeTests(unittest.TestCase):
                 model = parse_pdf(data, preview_style=style)
                 self.assertTrue(model['page_binding'] and model['measured']['exact'])
                 self.assertIn(feature, {m['name'] for m in model['measured']['meshes'] if m['f']})
+
+    def test_no_house_from_empty_or_text_only_pdf(self):
+        import pymupdf
+        for words in ('', 'Cover page'):
+            with self.subTest(words=words), pymupdf.open() as doc:
+                page = doc.new_page()
+                if words:
+                    page.insert_text((72, 72), words)
+                with self.assertRaisesRegex(ValueError, '建筑轮廓'):
+                    parse_pdf(doc.tobytes())

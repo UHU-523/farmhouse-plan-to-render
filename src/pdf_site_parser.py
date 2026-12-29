@@ -1531,6 +1531,9 @@ def parse_pdf(data: bytes, preview_style=None) -> dict:
                 style_key = key
                 break
 
+        # No inferred building without actual drawing geometry.
+        if not levels and not buildings:
+            raise ValueError('未检测到可用的建筑轮廓或楼层平面。请提供带内嵌模型的方案图集或含可识别墙线的矢量图纸。')
         floors = max(1, len(levels))
         result = {
             'k_pt_per_m': round(k_site, 2),

@@ -1,6 +1,6 @@
 # 使用说明
 
-## v1.2.0
+## v1.2.1
 
 ### 同一方案，五个视角
 
@@ -243,6 +243,6 @@ http://127.0.0.1:8771/?sample=1&render=1
 
 ## 12. Blender 插件与在线页面
 
-- 下载 Blender 插件（`.zip`）与完整工具：[Release v1.2.0](https://github.com/UHU-523/farmhouse-plan-to-render/releases/tag/v1.2.0)。
+- 下载 Blender 插件（`.zip`）与完整工具：[Release v1.2.1](https://github.com/UHU-523/farmhouse-plan-to-render/releases/tag/v1.2.1)。
 - 插件需要本机渲染服务和 Blender 4.4+ / 5.x。安装后在 3D 视图按 `N`，打开 **农房** 侧栏，可导入 3D 场景或提交效果图渲染。
 - 插件里的「渲染效果图」以原始 PDF 为准，不会渲染你在 Blender 中修改过的场景；详细步骤见 [plugins/blender/farmhouse_plan_to_blender/README.md](../plugins/blender/farmhouse_plan_to_blender/README.md)；在线介绍与下载页：<https://uhu-523.github.io/farmhouse-plan-to-render/>。

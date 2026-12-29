@@ -6,8 +6,8 @@
 
 ## 安装
 
-1. 先下载并解压 [farmhouse-plan-to-render 完整工具](https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.2.0/farmhouse-plan-to-render-v1.2.0.zip)，双击 `start.cmd` 启动本地服务（默认 `http://127.0.0.1:8771`）。
-2. 下载 [farmhouse-plan-to-blender-1.1.0.zip](https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.2.0/farmhouse-plan-to-blender-1.1.0.zip)（不要解压）。
+1. 先下载并解压 [farmhouse-plan-to-render 完整工具](https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.2.1/farmhouse-plan-to-render-v1.2.1.zip)，双击 `start.cmd` 启动本地服务（默认 `http://127.0.0.1:8771`）。
+2. 下载 [farmhouse-plan-to-blender-1.1.0.zip](https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.2.1/farmhouse-plan-to-blender-1.1.0.zip)（不要解压）。
 3. Blender：`编辑 > 偏好设置 > 插件` → 右上角下拉菜单（或 `Get Extensions` 区域）选择 **Install from Disk / 从磁盘安装** → 选中 zip。
    - Blender 4.4 / 5.x 也可在 `Get Extensions` 顶部下拉菜单选择「Install from Disk…」。
 4. 启用插件 **Farmhouse Plan Tools**。

@@ -57,7 +57,11 @@ def run(args):
         return 2
     data = pdf.read_bytes()
     if not style:
-        summary = render_service.analyze_plan(data, pdf.name)
+        try:
+            summary = render_service.analyze_plan(data, pdf.name)
+        except render_service.PlanError as error:
+            print(str(error), file=sys.stderr)
+            return 2
         style = summary.get('original_style') or 'xinjie'
         print(f'使用图纸原始风貌：{style} ({summary.get("original_style_label", "")})', file=sys.stderr)
 
