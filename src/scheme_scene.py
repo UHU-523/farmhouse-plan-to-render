@@ -151,8 +151,13 @@ def opening(scene, op, index, z):
     if not door:
         part(name,'frame',-inner,inner,low,low+t,depth)
         part('Pane','glass',-inner,inner,low+t,high-t,.012)
-        for i in range(1, min(8, ceil(w/1.3))):
-            p = -inner+2*inner*i/ceil(w/1.3)
+        # Read the drawing's pane count when present. Legacy plans keep width-based spacing.
+        declared = op.get('lights')
+        panes = declared if type(declared) is int and 1 <= declared <= 8 else max(1, min(8, ceil(w / 1.3)))
+        if op.get('tier') == '庭景落地窗':
+            scene.stats['garden_windows'] = scene.stats.get('garden_windows', 0) + 1
+        for i in range(1, panes):
+            p = -inner + 2 * inner * i / panes
             part('Mullion','frame',p-.016,p+.016,low+t,high-t,.052)
         part('Sill','stone',-half,half,low-.028,low,thick)
         # 落地窗/低窗台外窗：室内侧 1.10m 高通高防护栏板（与 2D 立面、材质相互一致）
@@ -886,7 +891,7 @@ def build_scene(emb, levels):
                 place_entry(scene,porch)
             elif emb.get('entry_design'):
                 scene.warnings.append('门廊轮廓与当前可建范围不符，已暂停绘制')
-        facade(scene,entries,house,limit,style,faces,eave,bool(profile))
+        facade(scene,entries,house,limit,style,faces,eave,profile)
         for pair in parts:
             roof_edges(scene,pair,cover,limit,house,eave,style,profile,trim)
     elif exact and faces and site.get('limit'):

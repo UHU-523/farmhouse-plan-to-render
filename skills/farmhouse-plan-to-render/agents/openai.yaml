@@ -1,0 +1,4 @@
+interface:
+  display_name: "农房多机位渲染"
+  short_description: "使用本地 Blender 为农房方案图集渲染指定视角或成套 PNG，并可导出 GLB。"
+  default_prompt: "使用 $farmhouse-plan-to-render，给这份图集出正南和鸟瞰两张快速效果图。"

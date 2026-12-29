@@ -1,6 +1,28 @@
 # 使用说明
 
-本文说明如何安装 Blender、启动 `farmhouse-plan-to-render`、通过网页或命令行把平面图 PDF 转成照片级效果图。
+## v1.2.0
+
+### 同一方案，五个视角
+
+1. 网页载入示例，选择风貌与第一个机位。打开「五机位成套出图」，建议先用快速档确认构图。五张依次渲染，请保持页面打开。勾选 GLB 后仅首张同时导出模型。
+2. 想提前结束可点「完成这张后停止」。已完成的图片留在本次生成记录，至少两张时可下载本组对照图。新一组开始前请先保存对照图。途中失败可下载已完成单图，重试会从头开始。
+3. 需要手调镜头时，在 Blender 插件导入模型，选中房屋或其构件，点「补齐五个机位」。切换活动相机，检查围墙和树木遮挡，调整材质与灯光后按 F12。重复补齐会保留已调好的相机。插件调用本机服务出图时仍读取原始 PDF。
+
+带风貌参数且有足够空间时，模型会按风格组合窗间构件、挑檐、横梁与格心。机位名称以模型局部方向为准。
+
+### 用自然语言调用
+
+> 用这份方案图集出正南和鸟瞰两张快速效果图，保留 GLB。
+
+完整工具内含 [Codex Skill](../skills/farmhouse-plan-to-render/SKILL.md)。先安装本仓库的 Python 依赖。把 `skills/farmhouse-plan-to-render` 整个目录复制到 `~/.codex/skills/`，重启会话后输入 `$farmhouse-plan-to-render` 和图集路径。单独下载 Skill 也要保留完整工具，告诉助手项目根目录与 Python 环境。脚本在仓库中可直接运行，复制到外部时添加 `--project "项目根目录"`。
+
+```bash
+python -X utf8 skills/farmhouse-plan-to-render/scripts/run.py samples/sample-plan.pdf --views south aerial --quality draft --glb --out two-views
+```
+
+使用新输出路径。脚本会在文件已存在或解析失败时停止。
+
+本文说明如何安装 Blender、启动 `farmhouse-plan-to-render`、通过网页或命令行把平面图 PDF 转成效果图。
 
 ![效果图工作台](screenshots/workspace.png)
 
@@ -221,6 +243,6 @@ http://127.0.0.1:8771/?sample=1&render=1
 
 ## 12. Blender 插件与在线页面
 
-- 下载 Blender 插件（`.zip`）与完整工具：[Release v1.1.0](https://github.com/UHU-523/farmhouse-plan-to-render/releases/tag/v1.1.0)。
+- 下载 Blender 插件（`.zip`）与完整工具：[Release v1.2.0](https://github.com/UHU-523/farmhouse-plan-to-render/releases/tag/v1.2.0)。
 - 插件需要本机渲染服务和 Blender 4.4+ / 5.x。安装后在 3D 视图按 `N`，打开 **农房** 侧栏，可导入 3D 场景或提交效果图渲染。
 - 插件里的「渲染效果图」以原始 PDF 为准，不会渲染你在 Blender 中修改过的场景；详细步骤见 [plugins/blender/farmhouse_plan_to_blender/README.md](../plugins/blender/farmhouse_plan_to_blender/README.md)；在线介绍与下载页：<https://uhu-523.github.io/farmhouse-plan-to-render/>。

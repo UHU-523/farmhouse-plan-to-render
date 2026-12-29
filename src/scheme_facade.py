@@ -127,12 +127,125 @@ def clear_trim(area,protected,bottom,top):
     return area
 
 
+def upper_bay(panel,style,name,l,r,lo,high):
+    """Relief outside the reveal, with the same parcel and opening mask as the main trim."""
+    def jambs(kind,material,start,end,z,h,w=.09,inset=.08):
+        for a in (l-inset-w,r+inset):
+            panel(kind,material,a,a+w,start,end,z,h)
+    def beam(kind,material,extra,depth,z,h):
+        panel(kind,material,l-extra,r+extra,0,depth,high+z,high+h)
+    if style=='modern':
+        beam('FloatingShade','stone',.20,.48,.09,.18)
+        # A single return keeps the horizontal shade legible.
+        panel('SunBlade','stone',r+.085,r+.175,0,.415,lo-.07,high+.09)
+    elif style=='european':
+        jambs('Pilaster','stone',0,.15,lo,high,.13)
+        jambs('Capital','stone',0,.225,high-.12,high+.09,.21,.04)
+        jambs('BaseBlock','stone',0,.21,lo-.085,lo+.075,.21,.04)
+        beam('Cornice','stone',.26,.32,.09,.18)
+        beam('Crown','stone',.30,.365,.18,.22)
+    elif '海岛' in name:
+        jambs('StoneCheek','stone',0,.215,lo-.035,high+.095,.14)
+        beam('StoneHood','stone',.265,.295,.095,.225)
+    elif style=='huizhou':
+        for k in range(3):
+            beam('SteppedCap','trim' if k==2 else 'stone',.115+.065*k,.24+.056*k,.08+.048*k,.128+.048*k)
+    elif style=='minnan':
+        jambs('GranitePost','stone',0,.195,lo-.04,high+.095,.115)
+        beam('LintelBand','wood',.20,.26,.09,.18)
+        beam('HoodStone','stone',.26,.33,.18,.23)
+        jambs('HoodEnd','trim',0,.30,high-.045,high+.09,.19,.085)
+    elif style=='xinzhongshi' and '传统中式' not in name:
+        beam('BoxBrow','frame',.18,.395,.095,.20)
+        jambs('BoxReturn','frame',0,.34,lo-.07,high+.095,.055)
+        jambs('OakBead','wood',.24,.31,lo-.06,high+.09,.027,.14)
+    else:
+        deep='山地' in name or style=='zhedong'
+        span=.56 if deep else .37
+        beam('WindowCanopy','frame',.235,span,.16,.225)
+        beam('WindowLining','wood',.20,span-.025,.12,.16)
+        if style=='suzhou':
+            for j in range(3):
+                jambs('GardenSlat','wood',0,.165,lo-.06,high+.12,.026,.09+.054*j)
+            for z in (lo+.27,high-.27):
+                jambs('LatticeTie','wood',.165,.195,z,z+.032,.15,.085)
+        elif deep or '传统中式' in name:
+            jambs('KneeBeam','wood',0,span-.06,high+.015,high+.12,.105)
+            jambs('BeamSeat','wood',0,.235,high-.175,high+.015,.105)
+            if '山地' in name:
+                jambs('EavePost','wood',0,.14,lo,high-.175,.105)
+        else:
+            beam('WindowDrip','trim',.25,span+.02,.16,.196)
+            jambs('TimberEdge','wood',0,.122,lo,high+.12,.06)
+
+
+def grouped_bay(panel,style,bays,level,length,point,available,sloped):
+    """One dominant composition per wall. Tie only neighbouring, unobstructed bays."""
+    windows=sorted((l,r,o.get('head',2.1),o.get('sill',0)) for l,r,o in bays
+                   if o['type']=='window' and r-l>=1.35)
+    if not windows or length<3.6:
+        return
+    pairs=[(a,b) for a,b in zip(windows,windows[1:])
+           if .52<=b[0]-a[1]<=2.25 and abs(a[2]-b[2])<.16
+           and not any(l>=a[1] and r<=b[0] for l,r,o in bays)]
+    if pairs:
+        a,b=max(pairs,key=lambda p:sum(x[1]-x[0] for x in p))
+    else:
+        a=b=max(windows,key=lambda x:x[1]-x[0])
+    left,right=a[0]-.32,b[1]+.32
+    if left<.06 or right>length-.06:
+        return
+    axis=LineString([point(left,0),point(right,0)])
+    if not level.get('outline') or not Polygon(level['outline']).boundary.buffer(.003).covers(axis):
+        return
+    z=level['elevation']
+    # The projected band stays below the soffit at the maximum 2/3 half-span slope.
+    head=z+max(a[2],b[2])
+    top=z+level['height']
+    depth=min(.56,(top-head-.34-.17)*1.5) if sloped else .56
+    if depth<.26 or head+.34>top-.12 or min(a[3],b[3])<.30:
+        return
+    while depth>=.26 and not available.covers(Polygon([point(left,0),point(right,0),
+                                                        point(right,depth),point(left,depth)])):
+        depth-=.08
+    if depth<.26:
+        return
+    if style=='modern':
+        # A long cantilevered frame with a single solid return on the shaded end.
+        panel('RibbonBrow','stone',left,right,0,depth,head+.185,head+.34)
+        panel('RibbonReturn','stone',left,left+.18,0,depth,z+.035,head+.185)
+        panel('RibbonSill','stone',left+.18,right,0,depth,z+.035,z+.195)
+    elif style=='european':
+        panel('Entablature','stone',left,right,0,depth*.66,head+.225,head+.30)
+        panel('Cymatium','stone',left,right,0,depth*.81,head+.30,head+.34)
+        if a!=b and b[0]-a[1]>=1:
+            mid=(a[1]+b[0])*.5
+            for lo,hi,w,d in ((.06,.26,.21,.23),(.26,head-z,.143,.16),(head-z,head-z+.225,.21,.23)):
+                panel('Trumeau','stone',mid-w,mid+w,0,d,z+lo,z+hi)
+    elif style=='suzhou':
+        panel('GardenRail','wood',left,right,0,depth*.76,z+.07,z+.15)
+        panel('GardenBeam','frame',left,right,0,depth,head+.23,head+.31)
+        if a!=b and b[0]-a[1]>.74:
+            l,r=a[1]+.27,b[0]-.27
+            n=max(2,round((r-l)/.24))
+            for j in range(n+1):
+                x=l+(r-l)*j/n
+                panel('GardenMullion','wood',x-.022,x+.022,0,.168,z+.15,head+.23)
+            for h in (z+.34,z+.58,head-.26,head-.02):
+                panel('GardenTransom','wood',l-.022,r+.022,.168,.201,h,h+.034)
+    elif style=='xinzhongshi':
+        panel('DeepFascia','frame',left,right,0,depth,head+.235,head+.335)
+        panel('OakSoffit','wood',left,right,0,depth-.035,head+.201,head+.235)
+        panel('BaySpine','frame',right-.12,right,0,depth,z+.066,head+.201)
+
+
 def facade(scene,entries,house,limit,style,faces,eave,regional=False):
     """Group openings into bays using the actual exterior plane. Never relocate a door."""
     free=limit.buffer(-.055,join_style='mitre').difference(house)
     if free.is_empty:
         return
     warm=style in EASTERN
+    traditional=isinstance(regional,dict) and '传统中式' in regional.get('name','')
     protected=aperture_zones(entries)
     available=free.buffer(.001)
     # Recessed stone base and a fine sill course mark the entrance level.
@@ -188,18 +301,24 @@ def facade(scene,entries,house,limit,style,faces,eave,regional=False):
             if not door:
                 if lo>=floor+.085:
                     panel('Apron','frame',l-.074,r+.074,0,deep+.04,lo-.085,lo)
-                if warm and i and w>=1.35 and high+.23<=floor+entries[i]['height']-.42:
-                    # Thin drip, lighter timber soffit and fascia, tied to the actual window.
-                    panel('WindowCanopy','frame',l-.16,r+.16,0,.355,high+.165,high+.225)
-                    panel('WindowLining','wood',l-.13,r+.13,.205,.33,high+.125,high+.165)
-                    panel('WindowDrip','trim',l-.16,r+.16,.33,.355,high+.105,high+.165)
-                if w>1.55:
+                if regional and i and w>=1.35 and high+.23<=floor+entries[i]['height']-.18:
+                    upper_bay(panel,style,regional.get('name','') if isinstance(regional,dict) else '',l,r,lo,high)
+                elif w>1.55:
                     panel('Header','wood',l-.08,r+.08,.002,deep+.01,high+.075,high+.155)
             elif i==0:
+                material='stone' if regional and style in ('modern','european','huizhou','minnan') else 'wood'
                 for sign in (-1,1):
                     edge=l-.158 if sign<0 else r+.083
-                    panel('Portal','wood',edge,edge+.075,0,.18,floor,high+.17)
-                panel('Portal','wood',l-.158,r+.158,0,.18,high+.082,high+.17)
+                    panel('Portal',material,edge,edge+.075,0,.18,floor,high+.17)
+                    if regional and op.get('access_role')!='secondary':
+                        if style=='european':
+                            panel('EntryPlinth','stone',edge-.04,edge+.115,0,.22,floor,floor+.38)
+                        elif style=='suzhou' or (style=='xinzhongshi' and sign>0 and not traditional):
+                            for j in range(3 if style=='suzhou' else 6):
+                                x=edge+sign*(.112+j*.09)
+                                if .04<=x and x+.082<=length:
+                                    panel('EntrySlat','wood',x,x+.042,0,.154,floor+.38,high+.17)
+                panel('Portal',material,l-.158,r+.158,0,.18,high+.082,high+.17)
         if not bays:
             # Opaque side wing. Keep the corner solid and offset the timber recess
             # from the actual wall. No new openings on a blind facade.
@@ -255,7 +374,12 @@ def facade(scene,entries,house,limit,style,faces,eave,regional=False):
                     panel('ShadowJoint','frame',.05,length-.05,.001,.116,z+.015,z+.065)
             continue
         primary=any(i==0 and o['type']=='door' for i,_,_,o in bays)
-        if primary and warm and (not regional or style in ('xinzhongshi','xinjie','zhedong','suzhou')):
+        if regional and not traditional and style in ('modern','suzhou','european','xinzhongshi'):
+            for i,level in enumerate(entries[1:],1):
+                scene.level=i
+                grouped_bay(panel,style,[(l,r,o) for j,l,r,o in bays if i==j],level,length,
+                            point,available,faces and i==len(entries)-1)
+        if primary and warm and (not regional or style in ('xinzhongshi','xinjie','zhedong')):
             # A deep two-storey portal, with timber slats on opaque piers only.
             upper=[(l,r) for i,l,r,op in bays if i and op['type']=='window']
             if upper:
@@ -279,7 +403,7 @@ def facade(scene,entries,house,limit,style,faces,eave,regional=False):
                         start,end=seg.bounds[0],seg.bounds[2]
                         if end-start<.17 or start>r+1.25 or end<l-1.25:
                             continue
-                        if regional and style=='suzhou':
+                        if regional:
                             # A restrained solid timber reveal alongside the actual dominant bay.
                             start=max(start,l-1.2);end=min(end,r+1.2)
                             if end-start<.21:continue

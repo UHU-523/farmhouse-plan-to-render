@@ -14,6 +14,7 @@ import uuid
 from pathlib import Path
 
 import bmesh
+from mathutils import Vector
 import bpy
 from bpy.props import BoolProperty, EnumProperty, PointerProperty, StringProperty
 from bpy.types import Operator, Panel, PropertyGroup
@@ -514,6 +515,9 @@ def import_plan_scene(scene, data, pdf_path, include_furniture=True):
 # ---------------------------------------------------------------------------
 
 class FARMHOUSE_PG_settings(PropertyGroup):
+    local_view: EnumProperty(
+        name="当前场景机位", items=VIEW_ITEMS, default="southeast",
+    )
     service_url: StringProperty(
         name="本地服务地址",
         default=DEFAULT_SERVICE_URL,
@@ -649,6 +653,124 @@ class FARMHOUSE_OT_import_plan(Operator):
         except Exception:
             pass
         self.report({"INFO"}, info)
+        return {"FINISHED"}
+
+
+# Match azimuth/elevation of the measured-model renderer. The camera distance
+# is solved here from the edited geometry and the current output aspect ratio.
+CAMERA_ANGLES = {
+    "southeast": (34, 27),
+    "aerial": (40, 38),
+    "south": (0, 6),
+    "west": (-90, 10),
+    "southwest": (-40, 26),
+}
+
+
+def _plan_root(obj):
+    while obj is not None:
+        if obj.type == "EMPTY" and "farmhouse_pdf" in obj and "farmhouse_style" in obj:
+            return obj
+        obj = obj.parent
+    return None
+
+
+def _frame_points(context, root):
+    scale = root.matrix_world.to_scale()
+    if min(scale) < 1e-6 or max(scale) > min(scale) * 1.0001 or root.matrix_world.is_negative:
+        raise ValueError("请先将根节点设为正向等比缩放，再创建相机")
+    inverse = root.matrix_world.inverted()
+    graph = context.evaluated_depsgraph_get()
+    points = []
+    for obj in root.children_recursive:
+        if obj.type != "MESH" or obj.name not in context.scene.objects or obj.hide_render:
+            continue
+        evaluated = obj.evaluated_get(graph)
+        if not len(evaluated.data.vertices):
+            continue
+        transform = inverse @ evaluated.matrix_world
+        points.extend(transform @ Vector(v) for v in evaluated.bound_box)
+    if not points or not all(math.isfinite(c) for p in points for c in p):
+        raise ValueError("根节点下没有可用于取景的有效网格")
+    center = Vector((min(axis) + max(axis)) * .5 for axis in zip(*points))
+    return center, [p - center for p in points], scale.x
+
+
+def _add_camera(scene, collection, root, key, label, center, points, scale):
+    az, el = map(math.radians, CAMERA_ANGLES[key])
+    direction = Vector((math.sin(az)*math.cos(el), -math.cos(az)*math.cos(el), math.sin(el)))
+    orientation = (-direction).to_track_quat("-Z", "Y")
+    data = bpy.data.cameras.new("农房 · " + label)
+    data.lens = 45.0
+    frame = data.view_frame(scene=scene)
+    x_slope = max(abs(v.x / v.z) for v in frame)
+    y_slope = max(abs(v.y / v.z) for v in frame)
+    # Each corner must fit in both X and Y with a margin, including the corners
+    # nearest the lens. This also handles portrait and non-square-pixel output.
+    inverse = orientation.inverted()
+    distance = max(z + 1.12 * max(abs(x)/x_slope, abs(y)/y_slope) + .15
+                   for x, y, z in (inverse @ p for p in points))
+    data.clip_start = min(.05, .05*scale)
+    data.clip_end = max(100, 2 * scale * (distance + max(p.length for p in points)))
+    obj = bpy.data.objects.new(data.name, data)
+    obj["farmhouse_view"] = key
+    collection.objects.link(obj)
+    obj.parent = root
+    obj.location = center + direction*distance
+    obj.rotation_euler = orientation.to_euler()
+
+
+class FARMHOUSE_OT_plan_cameras(Operator):
+    bl_idname = "farmhouse.plan_cameras"
+    bl_label = "补齐五个机位"
+    bl_description = "选中已导入的农房或构件，按当前画幅创建缺少的相机，保留手调机位"
+    bl_options = {"REGISTER", "UNDO"}
+
+    @classmethod
+    def poll(cls, context):
+        return _plan_root(context.active_object) is not None
+
+    def execute(self, context):
+        root = _plan_root(context.active_object)
+        scene = context.scene
+        existing = {c.get("farmhouse_view") for c in root.children
+                    if c.type == "CAMERA" and c.name in scene.objects}
+        missing = [(k, label) for k, label, _ in VIEW_ITEMS if k not in existing]
+        if missing:
+            try:
+                framing = _frame_points(context, root)
+            except ValueError as exc:
+                self.report({"WARNING"}, str(exc))
+                return {"CANCELLED"}
+            collection = next(c for c in root.users_collection if c in [scene.collection, *scene.collection.children_recursive])
+            for key, label in missing:
+                _add_camera(scene, collection, root, key, label, *framing)
+        self.report({"INFO"}, f"新增 {len(missing)} 个机位，已有机位保持原样")
+        return {"FINISHED"}
+
+
+class FARMHOUSE_OT_activate_view(Operator):
+    bl_idname = "farmhouse.activate_view"
+    bl_label = "切换活动相机"
+    bl_description = "将选定机位设为当前场景的活动相机，并在 3D 视图中取景"
+    bl_options = {"REGISTER", "UNDO"}
+
+    @classmethod
+    def poll(cls, context):
+        return _plan_root(context.active_object) is not None
+
+    def execute(self, context):
+        root = _plan_root(context.active_object)
+        key = context.scene.farmhouse_settings.local_view
+        camera = next((c for c in root.children if c.type == "CAMERA"
+                       and c.name in context.scene.objects and c.get("farmhouse_view") == key), None)
+        if camera is None:
+            self.report({"WARNING"}, "当前房屋缺少该机位，请先补齐五个机位")
+            return {"CANCELLED"}
+        context.scene.camera = camera
+        if context.area and context.area.type == "VIEW_3D":
+            context.space_data.camera = camera
+            context.space_data.region_3d.view_perspective = "CAMERA"
         return {"FINISHED"}
 
 
@@ -833,7 +955,15 @@ class FARMHOUSE_PT_main(Panel):
             box.label(text=settings.last_import_info, icon="CHECKMARK")
 
         box = layout.box()
-        box.label(text="2. 用服务渲染效果图", icon="RENDER_STILL")
+        box.label(text="2. 当前场景 · 可编辑机位", icon="CAMERA_DATA")
+        box.label(text="先选中导入的房屋或构件")
+        box.operator("farmhouse.plan_cameras")
+        box.prop(settings, "local_view", text="")
+        box.operator("farmhouse.activate_view")
+        box.label(text="按 F12 使用当前场景的材质与灯光")
+
+        box = layout.box()
+        box.label(text="3. 原始 PDF · 服务渲染", icon="RENDER_STILL")
         box.prop(settings, "render_style", text="风貌")
         box.prop(settings, "render_view", text="机位")
         box.prop(settings, "render_quality", text="档位")
@@ -856,6 +986,8 @@ CLASSES = (
     FARMHOUSE_PG_settings,
     FARMHOUSE_OT_check_service,
     FARMHOUSE_OT_import_plan,
+    FARMHOUSE_OT_plan_cameras,
+    FARMHOUSE_OT_activate_view,
     FARMHOUSE_OT_render_effect,
     FARMHOUSE_PT_main,
 )

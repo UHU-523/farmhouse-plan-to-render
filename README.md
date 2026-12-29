@@ -1,20 +1,48 @@
 # 农房平面图转效果图
 
-**上传平面图 PDF，本机 Blender Cycles 生成照片级农房效果图。**
+**同一栋房子，站在院门前看立面，换到空中看屋顶。** 用一份方案图集连续渲染五个角度，下载单张 PNG、机位对照图，或把模型带进 Blender 继续设计。
+
+[下载完整工具](https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.2.0/farmhouse-plan-to-render-v1.2.0.zip) · [Blender 插件](https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.2.0/farmhouse-plan-to-blender-1.1.0.zip) · [查看示例图集](samples/sample-plan.pdf)
+
+> 请先准备本机 Blender 和带内嵌模型的农房方案图集。部分旧版图纸只能推断简化几何，扫描件和普通 CAD 打印 PDF 无法保证识别。插件依赖本机服务。第一次试用可直接载入仓库示例。
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-17584a.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-2b7c66.svg)](requirements.txt)
 [![Blender](https://img.shields.io/badge/Blender-4.4%2B%20%2F%205.x-2b7c66.svg)](https://www.blender.org/download/)
 
-本仓库从**农房设计工作台 V19** 中把「平面图转效果图」功能单独拆出：保留图集 PDF 解析、实测场景重建、Blender Cycles 渲染、多风貌/多角度和 GLB 导出，移除方案生成、审图、方案展板与浏览器 3D 页面。PDF 解析和场景构建在服务端完成，网页、API 和 CLI 共用同一条渲染链路。
+独立工具源自农房设计工作台 V19，v1.2.0 同步了 V33 的窗组构造。图纸解析和场景计算在本机完成。
 
 > 需要可交互的 3D 查看与房间量测？见配套仓库：[farmhouse-plan-to-3d](https://github.com/UHU-523/farmhouse-plan-to-3d)。
 >
 > 在线介绍与下载页：[uhu-523.github.io/farmhouse-plan-to-render](https://uhu-523.github.io/farmhouse-plan-to-render/)。
 
-![农房平面图转效果图界面](docs/screenshots/workspace.png)
 
-![示例效果图：标准档 1440×900](docs/screenshots/sample-render.png)
+
+
+
+![同一份合成图集的五个机位，快速档实渲染](docs/screenshots/views-v12.png)
+
+## 五机位成套出图与 Blender 相机组
+
+### 同一方案，五个视角
+
+1. 网页载入示例，选择风貌与第一个机位。打开「五机位成套出图」，建议先用快速档确认构图。五张依次渲染，请保持页面打开。勾选 GLB 后仅首张同时导出模型。
+2. 想提前结束可点「完成这张后停止」。已完成的图片留在本次生成记录，至少两张时可下载本组对照图。新一组开始前请先保存对照图。途中失败可下载已完成单图，重试会从头开始。
+3. 需要手调镜头时，在 Blender 插件导入模型，选中房屋或其构件，点「补齐五个机位」。切换活动相机，检查围墙和树木遮挡，调整材质与灯光后按 F12。重复补齐会保留已调好的相机。插件调用本机服务出图时仍读取原始 PDF。
+
+带风貌参数且有足够空间时，模型会按风格组合窗间构件、挑檐、横梁与格心。机位名称以模型局部方向为准。
+
+### 用自然语言调用
+
+> 用这份方案图集出正南和鸟瞰两张快速效果图，保留 GLB。
+
+完整工具内含 [Codex Skill](skills/farmhouse-plan-to-render/SKILL.md)。先安装本仓库的 Python 依赖。把 `skills/farmhouse-plan-to-render` 整个目录复制到 `~/.codex/skills/`，重启会话后输入 `$farmhouse-plan-to-render` 和图集路径。单独下载 Skill 也要保留完整工具，告诉助手项目根目录与 Python 环境。脚本在仓库中可直接运行，复制到外部时添加 `--project "项目根目录"`。
+
+```bash
+python -X utf8 skills/farmhouse-plan-to-render/scripts/run.py samples/sample-plan.pdf --views south aerial --quality draft --glb --out two-views
+```
+
+使用新输出路径。脚本会在文件已存在或解析失败时停止。
 
 ## 功能
 
@@ -42,7 +70,7 @@
 
 ### 1. 安装 Blender
 
-从 https://www.blender.org/download/ 安装 Blender 4.4 LTS 或 5.x。默认安装路径（`C:\Program Files\Blender Foundation\Blender <版本>\blender.exe`）会被自动发现。若安装在别处，请在 `config.json` 中指定 `blender_exe`（详见下文）。
+从 https://www.blender.org/download/ 安装 Blender 4.4 或 5.x。默认安装路径（`C:\Program Files\Blender Foundation\Blender <版本>\blender.exe`）会被自动发现。若安装在别处，请在 `config.json` 中指定 `blender_exe`（详见下文）。
 
 ### 2. 启动
 
@@ -120,7 +148,7 @@ python3 -m venv .venv
 
 在 Blender 4.4+ / 5.x 内直接使用 Farmhouse：从 PDF 生成可编辑的 3D 场景，并调用本机服务渲染效果图。
 
-- 下载安装包：[farmhouse-plan-to-blender-1.0.0.zip](https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.1.0/farmhouse-plan-to-blender-1.0.0.zip)
+- 下载安装包：[farmhouse-plan-to-blender-1.1.0.zip](https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.2.0/farmhouse-plan-to-blender-1.1.0.zip)
 - 在线介绍与下载页：[uhu-523.github.io/farmhouse-plan-to-render](https://uhu-523.github.io/farmhouse-plan-to-render/)
 - 插件详细说明：[plugins/blender/farmhouse_plan_to_blender/README.md](plugins/blender/farmhouse_plan_to_blender/README.md)
 
@@ -359,4 +387,7 @@ $env:RUN_BLENDER_TESTS = '1'
 
 ## English summary
 
-**Farmhouse Plan → Render** converts a farmhouse plan-atlas PDF into a photorealistic Cycles render on your own machine. The service parses the embedded scene, supports eight architectural styles and five camera presets, and renders PNG plus optional GLB through a local Blender installation. Use it from the browser, the REST API or `render_plan.py` for batch jobs. No cloud rendering, image-generation API or API key is required. See [docs/USAGE.md](docs/USAGE.md), [docs/CONFIGURATION.md](docs/CONFIGURATION.md) and [docs/API.md](docs/API.md).
+**Farmhouse Plan → Render** converts a farmhouse plan-atlas PDF into a Cycles render on your own machine. The service parses the embedded scene, supports eight architectural styles and five camera presets, and renders PNG plus optional GLB through a local Blender installation. Use it from the browser, the REST API or `render_plan.py` for batch jobs. No cloud rendering, image-generation API or API key is required. See [docs/USAGE.md](docs/USAGE.md), [docs/CONFIGURATION.md](docs/CONFIGURATION.md) and [docs/API.md](docs/API.md).
+
+
+Queue five views in the browser or add editable cameras in Blender. A Codex skill and a local runner are included. Use the bundled sample to check compatibility.

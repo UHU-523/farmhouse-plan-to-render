@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="农房平面图转效果图：把方案图集 PDF 转成 Blender Cycles 照片级建筑效果图，支持多风貌、多角度与 GLB 导出。" />
+  <meta name="description" content="农房平面图转效果图：把方案图集 PDF 转成 Blender Cycles 建筑效果图，支持多风貌、多角度与 GLB 导出。" />
   <meta name="color-scheme" content="light" />
   <title>农房平面图转效果图 · 独立工具</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -73,6 +73,11 @@
         <div class="style-grid" id="styleGrid" role="group" aria-label="建筑风貌"></div>
         <div class="field-label field-gap">渲染视角</div>
         <div class="view-grid" id="viewGrid" role="group" aria-label="渲染视角"></div>
+        <label class="switch-row">
+          <span><strong>五机位成套出图</strong>
+            <small>从所选视角开始，顺序渲染 5 张，可下载对照图。耗时约为单张的 5 倍，GLB 仅首张导出。请保持页面打开。</small></span>
+          <input id="batchViews" type="checkbox" />
+        </label>
       </section>
 
       <section class="panel" aria-labelledby="outputHeading">
@@ -127,12 +132,14 @@
               </svg>
             </span>
             <h3>从一张平面图，到一张可交付的效果图</h3>
-            <p>上传方案图集 PDF，选择风貌与视角，由本机 Blender Cycles 生成照片级建筑渲染。</p>
+            <p>上传方案图集 PDF，选择风貌与视角，由本机 Blender Cycles 生成建筑渲染。</p>
             <button class="secondary-btn" id="loadSampleHero" type="button">使用示例图纸</button>
           </div>
 
           <div class="progress-state" id="progressState" hidden>
             <div class="spinner" aria-hidden="true"></div>
+            <p id="batchProgress" aria-live="polite"></p>
+            <button type="button" class="batch-action" id="batchStop" hidden>完成这张后停止</button>
             <h3 id="progressTitle">正在解析图纸并构建场景…</h3>
             <p id="progressDetail">读取墙面、门窗、院落与屋顶几何</p>
             <ol class="progress-steps" id="progressSteps">
@@ -175,6 +182,7 @@
       <section class="history" id="historySection" aria-labelledby="historyHeading" hidden>
         <header>
           <h3 id="historyHeading">本次生成记录</h3>
+          <button type="button" class="batch-action" id="sheetDownload" hidden>下载本组对照图</button>
           <span id="historyCount"></span>
         </header>
         <div class="history-strip" id="historyStrip"></div>

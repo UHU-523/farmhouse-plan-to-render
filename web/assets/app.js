@@ -537,6 +537,8 @@ function updateRenderAvailability() {
 
 function setRenderingUI(active) {
   els.fileInput.disabled = active;
+  $('batchViews').disabled = active;
+  $('sheetDownload').disabled = active;
   els.keepFurniture.disabled = active;
   els.exportGlb.disabled = active;
   els.dropzone.classList.toggle('is-busy', active);
@@ -548,12 +550,96 @@ function setRenderingUI(active) {
   els.loadSampleHero.disabled = active || state.sampleLoading;
 }
 
-async function startRender() {
+// Keep the service queue at one job per browser. Every view shares the original PDF.
+let series = null;
+let lastSheet = [];
+function nextView() {
+  const view = series.views[series.done.length];
+  const step = series.done.length + 1;
+  $('batchProgress').textContent = series.views.length > 1
+    ? '第 ' + step + ' / ' + series.views.length + ' 张 · ' +
+      (state.health.views.find(v => v.key === view)?.label || view) : '';
+  $('batchStop').hidden = step >= series.views.length;
+  $('batchStop').disabled = false;
+  $('batchStop').textContent = '完成这张后停止';
+  submitView(view);
+}
+
+function saveSeries() {
+  if (series?.done.length >= 2) {
+    lastSheet = series.done.slice();
+    $('sheetDownload').hidden = false;
+    $('sheetDownload').textContent = '下载本组对照图 · ' + lastSheet.length + ' 张';
+  }
+  series = null;
+}
+
+async function downloadSheet() {
+  const items = lastSheet.slice();
+  if (!items.length || state.rendering) return;
+  const button = $('sheetDownload');
+  button.disabled = true;
+  try {
+    const out = document.createElement('canvas');
+    const w = 880, h = 550, gap = 22;
+    out.width = 2*w + 3*gap;
+    out.height = 108 + (h+78)*Math.ceil(items.length/2);
+    const c = out.getContext('2d');
+    c.fillStyle = '#f4f3ed';
+    c.fillRect(0,0,out.width,out.height);
+    c.fillStyle = '#153d33';
+    c.font = '600 38px "Microsoft YaHei", sans-serif';
+    c.fillText('农房视角对照   /   ' + (items[0].meta.style_label || items[0].meta.style), gap, 67);
+    for (const [i,item] of items.entries()) {
+      const img = new Image();
+      img.src = item.url;
+      await img.decode();
+      const x = gap + (w+gap)*(i%2), y = 108 + Math.floor(i/2)*(h+78);
+      c.drawImage(img,x,y,w,h);
+      c.font = '500 25px "Microsoft YaHei", sans-serif';
+      c.fillText('0' + (i+1) + '    ' + (item.meta.view_label || item.meta.view),x,y+h+38);
+    }
+    if (items.length % 2) {
+      const x = w + 2*gap, y = out.height-h-78;
+      c.fillStyle = '#163d35';
+      c.fillRect(x,y,w,h);
+      c.fillStyle = '#f4f3ed';
+      c.font = '600 38px "Microsoft YaHei", sans-serif';
+      c.fillText('同一方案  /  ' + items.length + ' 个机位', x+48,y+245);
+      c.font = '24px sans-serif';
+      c.fillText('FARMHOUSE    •    BLENDER CYCLES    /    概念效果示意',x+48,y+305);
+    }
+    const blob = await new Promise(resolve => out.toBlob(resolve,'image/png'));
+    if (!blob) throw new Error();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = safeBaseName(items[0].downloadPng.replace(/\.png$/, '')) + '-视角对照.png';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+  } catch {
+    showToast('对照图合成失败，请检查各张 PNG 是否仍可下载。','error');
+  } finally {
+    button.disabled = state.rendering;
+  }
+}
+
+function startRender() {
   if (state.rendering || !state.file || !state.analysis) return;
   if (!state.health?.blender?.found) {
     showToast(state.health?.blender?.error || '未检测到 Blender，无法渲染。', 'error');
     return;
   }
+  const views = [state.view];
+  if ($('batchViews').checked) {
+    views.push(...VIEW_ORDER.filter(key => key !== state.view && state.health.views.some(v => v.key === key)));
+  }
+  series = {views,done:[],stop:false};
+  lastSheet = [];
+  $('sheetDownload').hidden = true;
+  nextView();
+}
+
+async function submitView(view) {
   state.rendering = true;
   state.jobId = null;
   state.currentResult = null;
@@ -571,10 +657,10 @@ async function startRender() {
   const form = new FormData();
   form.append('file', state.file, state.fileName);
   form.append('style', state.style);
-  form.append('view', state.view);
+  form.append('view', view);
   form.append('quality', state.quality);
   form.append('remove_furniture', els.keepFurniture.checked ? '0' : '1');
-  form.append('export_glb', els.exportGlb.checked ? '1' : '0');
+  form.append('export_glb', els.exportGlb.checked && !series.done.length ? '1' : '0');
 
   try {
     const response = await fetch('/api/render', { method: 'POST', body: form });
@@ -663,13 +749,22 @@ function completeRender(payload) {
   state.currentResult = item;
   state.results = [item, ...state.results.filter((row) => row.id !== item.id)].slice(0, 12);
   updateHistory();
+  series.done.push(item);
+  if (!series.stop && series.done.length < series.views.length) {
+    nextView();
+    return;
+  }
+  const count = series.done.length;
+  saveSeries();
   showResult(item);
   els.stageMeta.textContent = `${payload.file || state.fileName} · ${payload.style_label || ''} · ${payload.view_label || ''}`;
   updateRenderAvailability();
-  showToast('效果图已生成，可下载 PNG' + (item.glbUrl ? ' 与 GLB 模型。' : '。'));
+  showToast(count > 1 ? '已完成 ' + count + ' 张，点击生成记录下载单图或本组对照图。' : '效果图已生成，可下载 PNG' + (item.glbUrl ? ' 与 GLB 模型。' : '。'));
 }
 
 function failRender(message) {
+  if (series?.done.length) message += ' 已完成的 ' + series.done.length + ' 张保留在生成记录中。重试将重新开始。';
+  saveSeries();
   const hadJob = Boolean(state.jobId);
   stopElapsedTimer();
   state.rendering = false;
@@ -806,6 +901,13 @@ function bindEvents() {
   });
   els.sampleBtn.addEventListener('click', loadSampleFile);
   els.loadSampleHero.addEventListener('click', loadSampleFile);
+  $('batchStop').addEventListener('click', () => {
+    if (!series) return;
+    series.stop = true;
+    $('batchStop').disabled = true;
+    $('batchStop').textContent = '将在本张结束后停止';
+  });
+  $('sheetDownload').addEventListener('click', downloadSheet);
   els.renderBtn.addEventListener('click', startRender);
   els.renderBtnTop.addEventListener('click', startRender);
   els.retryBtn.addEventListener('click', startRender);

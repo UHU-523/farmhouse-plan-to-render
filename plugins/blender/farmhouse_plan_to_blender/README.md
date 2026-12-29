@@ -1,11 +1,13 @@
 # Farmhouse Plan Tools · Blender 插件
 
-在 Blender 里直接读取农房方案图集 PDF，生成可编辑的墙体、门窗、屋面、院落和庭院，并调用本地渲染服务生成效果图。
+**改完屋檐，想从另一侧看看？** 选中导入的农房，补齐五个可编辑的相机，再在正南立面、鸟瞰和侧面之间切换。插件会根据当前模型与横竖画幅安排取景，手动调好的镜头会保留。
+
+插件通过本机 `farmhouse-plan-to-render` 服务读取兼容的农房方案图集 PDF。导入后可以直接在 Blender 中修改模型、摆机位和渲染，也可另用服务从原 PDF 生成效果图。
 
 ## 安装
 
-1. 先下载并解压 [farmhouse-plan-to-render 完整工具](https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.1.0/farmhouse-plan-to-render-v1.1.0.zip)，双击 `start.cmd` 启动本地服务（默认 `http://127.0.0.1:8771`）。
-2. 下载 [farmhouse-plan-to-blender-1.0.0.zip](https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.1.0/farmhouse-plan-to-blender-1.0.0.zip)（不要解压）。
+1. 先下载并解压 [farmhouse-plan-to-render 完整工具](https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.2.0/farmhouse-plan-to-render-v1.2.0.zip)，双击 `start.cmd` 启动本地服务（默认 `http://127.0.0.1:8771`）。
+2. 下载 [farmhouse-plan-to-blender-1.1.0.zip](https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.2.0/farmhouse-plan-to-blender-1.1.0.zip)（不要解压）。
 3. Blender：`编辑 > 偏好设置 > 插件` → 右上角下拉菜单（或 `Get Extensions` 区域）选择 **Install from Disk / 从磁盘安装** → 选中 zip。
    - Blender 4.4 / 5.x 也可在 `Get Extensions` 顶部下拉菜单选择「Install from Disk…」。
 4. 启用插件 **Farmhouse Plan Tools**。
@@ -32,7 +34,16 @@
 - 颜色为按风貌映射的基础色，便于编辑；若需要照片级出图，请使用下面的「渲染效果图」（后端使用完整材质与灯光）。
 - 导入使用 PDF 内嵌的实测模型；旧版/外部图进入简化几何时可能不包含完整墙体。
 
-### 2. 用服务渲染效果图
+### 2. 当前场景 · 可编辑机位（1.1.0 新增）
+
+1. 在 Blender 的输出属性中选好画幅，例如 1600 × 900 或 900 × 1600。
+2. 选中导入的房屋根节点，或它下面的任一构件。点击 **补齐五个机位**，生成东南主视角、鸟瞰、正南立面、西侧人视和西南鸟瞰。该操作保留现有活动相机。
+3. 在下拉菜单中选择机位，点击 **切换活动相机**。此操作会更改场景的活动相机。可继续调整焦距、构图、材质和灯光，按 F12 使用当前 Blender 场景的渲染设置出图。
+4. 相机跟随各自的房屋根节点，适合对照不同方案。重复点击只补缺，想让某个机位重新适配画幅或改动后的房屋，请先删除该机位，再点 **补齐五个机位**。
+
+**取景范围**取自房屋根节点下允许渲染的网格包围盒，含庭院树木。相机方向以模型局部坐标为准，不表示已校准的地理方位。根节点需保持正向等比缩放。透明度、围墙和树木遮挡仍需看画面微调。插件不自动添加灯光或更改渲染参数。
+
+### 3. 原始 PDF · 服务渲染
 
 - 该按钮调用 **本机渲染服务** 的 Blender Cycles 管线，**不会渲染或修改你在 Blender 里改过的场景**；它以原始 PDF 为准。
 - 可选风貌、机位、档位、是否移除家具，以及输出目录。
@@ -45,7 +56,7 @@
 - Blender 4.4+ / 5.x（在 Blender 5.1.2 测试通过）。
 - 需要本机运行 `farmhouse-plan-to-render` 服务；该服务还需要 Python + 已安装的 Blender。
 - 插件本身只使用 Blender 内置 Python 标准库，不依赖第三方 Python 包。
-- 验证状态：已在本机 Blender 5.1.2 中安装插件并实际导入示例 PDF（127 个构件组、26,348 个面）；通过插件提交快速档渲染并成功保存 PNG。
+- 1.1.0 验证使用 Blender 5.1.2 后台载入插件 ZIP 和示例 PDF 的服务解析结果，检查横竖两种画幅下全部五个相机的取景、切换、补齐与手动位置保留。测试脚本见源代码中的 `plugins/blender/check_cameras.py`。
 
 ## 故障排查
 

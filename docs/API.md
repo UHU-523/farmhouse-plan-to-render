@@ -24,7 +24,7 @@
 ```json
 {
   "service": "farmhouse-plan-to-render",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "features": ["plan-pdf-to-render", "model-geometry", "blender-addon"],
   "blender": {
     "found": true,

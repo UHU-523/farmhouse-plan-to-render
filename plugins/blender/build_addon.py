@@ -8,7 +8,7 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "farmhouse_plan_to_blender"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 
 def build(output_dir=None):
