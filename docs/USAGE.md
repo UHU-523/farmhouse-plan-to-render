@@ -1,6 +1,10 @@
 # 使用说明
 
-## v1.2.1
+## v1.2.2 · 斜边院门和分户步道
+
+修复斜边地块裁切后院门残留薄墙的问题。图集明确标注 120 mm 围墙预留时按图建模，旧图缺少该字段时沿用 220 mm。读取分户步道，按实际接到用地边界的路段留口。未接路的室内外空间仍需人工核对。修复了安装目录含花括号时 Blender 将路径误读为输出模板的问题。
+
+更新后请重启本机服务，重新载入图集。既有导出的模型与图片不会被覆盖。
 
 ### 同一方案，五个视角
 
@@ -243,6 +247,6 @@ http://127.0.0.1:8771/?sample=1&render=1
 
 ## 12. Blender 插件与在线页面
 
-- 下载 Blender 插件（`.zip`）与完整工具：[Release v1.2.1](https://github.com/UHU-523/farmhouse-plan-to-render/releases/tag/v1.2.1)。
+- 下载 Blender 插件（`.zip`）与完整工具：[Release v1.2.2](https://github.com/UHU-523/farmhouse-plan-to-render/releases/tag/v1.2.2)。
 - 插件需要本机渲染服务和 Blender 4.4+ / 5.x。安装后在 3D 视图按 `N`，打开 **农房** 侧栏，可导入 3D 场景或提交效果图渲染。
 - 插件里的「渲染效果图」以原始 PDF 为准，不会渲染你在 Blender 中修改过的场景；详细步骤见 [plugins/blender/farmhouse_plan_to_blender/README.md](../plugins/blender/farmhouse_plan_to_blender/README.md)；在线介绍与下载页：<https://uhu-523.github.io/farmhouse-plan-to-render/>。

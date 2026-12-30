@@ -294,8 +294,8 @@ def stairs(scene, s, z, height, last):
         scene.stats['risers'] += n
 
 
-def fence_band(land):
-    return land.difference(land.buffer(-.22,join_style='mitre'))
+def fence_band(land, width=.22):
+    return land.difference(land.buffer(-width,join_style='mitre'))
 
 
 def preview_fence(site, buildings, k):
@@ -471,6 +471,7 @@ def landscape(scene, land, house, site, garden, style='', wall_height=1.75, open
         return Polygon(points) if points else Polygon()
 
     lanes = [poly(site.get(key)) for key in ('paving_outline','secondary_path')]
+    lanes.extend(poly(p) for p in site.get('unit_paths') or [])
     drives = [poly(p) for p in site.get('driveway') or []]
     stalls = [box(*p['rect']) for p in site.get('parking') or []]
     paths, cars = union_all(lanes), union_all(drives+stalls)
@@ -482,12 +483,18 @@ def landscape(scene, land, house, site, garden, style='', wall_height=1.75, open
     if not site.get('paving_outline'):
         scene.warnings.append('缺少通至红线的主路，院门待定')
     # Exterior face is the measured parcel edge, caps never project beyond it.
-    shell = fence_band(land)
+    margin = site.get('boundary_fit') or {}
+    thickness = .12 if isinstance(margin,dict) and margin.get('allowance_m') == .12 else .22
+    shell = fence_band(land, thickness)
     if house.intersection(shell).area > .0001:
         scene.warnings.append('贴界建筑与围墙相交，已避让建筑，墙段衔接待核')
     gaps = shell.intersection(routes.buffer(.04, join_style='mitre'))
     gates = union_all([q for q in pieces(gaps,'Polygon') if q.distance(land.boundary) < .0001])
-    fence = shell.difference(gates).difference(house)
+    # Recut just beyond the clipped edge. Reusing a coincident, oblique edge
+    # in difference can leave a near-zero strip which extrudes across the gate.
+    # 0.01 mm is below drawing precision. The outside face stays on the parcel.
+    opening_cut = gates.buffer(.00001, join_style='mitre')
+    fence = shell.difference(opening_cut).difference(house)
     try:
         scale = float(wall_height) / 1.75
     except (TypeError, ValueError):

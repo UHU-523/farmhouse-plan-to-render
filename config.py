@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 APP_NAME = 'farmhouse-plan-to-render'
-APP_VERSION = '1.2.1'
+APP_VERSION = '1.2.2'
 
 DEFAULTS = {
     'host': '127.0.0.1',

@@ -156,7 +156,7 @@ except Exception:
     pass
 sc.render.resolution_x = {resolution_x}
 sc.render.resolution_y = {resolution_y}
-sc.render.filepath = {out_png!r}
+PNG_PATH = {out_png!r}
 sc.view_settings.view_transform = 'AgX'
 try:
     sc.view_settings.look = 'AgX - Punchy'
@@ -390,7 +390,9 @@ cam_obj.rotation_euler = (look - cam_obj.location).to_track_quat('-Z', 'Y').to_e
 cam_obj.data.lens = 35
 
 # ---------- 渲染 ----------
-bpy.ops.render.render(write_still=True)
+# save_render writes the literal filename without template expansion.
+bpy.ops.render.render(write_still=False)
+bpy.data.images["Render Result"].save_render(filepath=PNG_PATH, scene=sc)
 print('BLENDER_RENDER_DONE')
 
 # ---------- GLB 导出（与效果图同一场景，含贴图与真实比例） ----------
@@ -446,7 +448,7 @@ except Exception:
     pass
 sc.render.resolution_x = $$RES_X$$
 sc.render.resolution_y = $$RES_Y$$
-sc.render.filepath = OUT_PNG
+PNG_PATH = OUT_PNG
 sc.view_settings.view_transform = 'AgX'
 try:
     sc.view_settings.look = 'AgX - Punchy'
@@ -1012,7 +1014,9 @@ sc.camera = cam_obj
 cam_obj.rotation_euler = (look - cam_obj.location).to_track_quat('-Z', 'Y').to_euler()
 cam_obj.data.lens = 35
 
-bpy.ops.render.render(write_still=True)
+# save_render writes the literal filename without template expansion.
+bpy.ops.render.render(write_still=False)
+bpy.data.images["Render Result"].save_render(filepath=PNG_PATH, scene=sc)
 print('BLENDER_RENDER_DONE')
 if OUT_GLB:
     bpy.ops.export_scene.gltf(filepath=OUT_GLB, export_format='GLB', export_apply=True,
